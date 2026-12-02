@@ -1,0 +1,84 @@
+/* Навігатор — нейтральний службовий інструмент, не частина продукту. */
+
+:root {
+  --nav-width: 230px;
+  --nav-bg: #f4f4f4;
+  --nav-border: #dcdcdc;
+  --nav-text: #333333;
+  --nav-muted: #8a8a8a;
+  --nav-current-bg: #e2e2e2;
+}
+
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--nav-width);
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: var(--nav-bg);
+  border-right: 1px solid var(--nav-border);
+  padding: 16px 14px;
+  font-family: -apple-system, Segoe UI, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--nav-text);
+  z-index: 1000;
+}
+
+.site-nav a {
+  color: var(--nav-text);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.nav-home {
+  display: block;
+  font-weight: 600;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.nav-branches,
+.nav-pages,
+.nav-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-branch {
+  margin-bottom: 12px;
+}
+
+.nav-branch-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--nav-muted);
+  margin-bottom: 4px;
+}
+
+.nav-page {
+  padding: 1px 0;
+}
+
+.nav-page > a {
+  display: block;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.nav-current {
+  background: var(--nav-current-bg);
+  font-weight: 600;
+}
+
+body.has-site-nav {
+  margin-left: var(--nav-width);
+}
