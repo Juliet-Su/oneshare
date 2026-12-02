@@ -14,7 +14,8 @@
 
 - [CLAUDE.md](./CLAUDE.md) — продуктовий бриф, правила навігатора й іменування
 - [index.html](./index.html) — стартова сторінка
-- [research/](./research/) — дослідження (тека заведена, контент з'явиться пізніше)
+- [research/](./research/) — дослідження
+- [research/notes/03-competitors.md](./research/notes/03-competitors.md) — аналіз конкурентів (хард/софт/аспіраційні)
 - [research/screens/](./research/screens/) — екрани дослідження (тека заведена, контент з'явиться пізніше)
 - [_nav/tree.js](./_nav/tree.js) — дерево сторінок навігатора
 - [_nav/nav.js](./_nav/nav.js) — скрипт, що будує навігатор
