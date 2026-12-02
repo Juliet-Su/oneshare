@@ -19,3 +19,7 @@
 - [_nav/tree.js](./_nav/tree.js) — дерево сторінок навігатора
 - [_nav/nav.js](./_nav/nav.js) — скрипт, що будує навігатор
 - [_nav/nav.css](./_nav/nav.css) — стилі навігатора
+
+## Репозиторій і сайт
+
+Репо: https://github.com/Juliet-Su/oneshare · Сайт (GitHub Pages): https://juliet-su.github.io/oneshare/
