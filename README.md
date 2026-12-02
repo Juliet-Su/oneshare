@@ -16,7 +16,8 @@
 - [index.html](./index.html) — стартова сторінка
 - [research/](./research/) — дослідження
 - [research/notes/03-competitors.md](./research/notes/03-competitors.md) — аналіз конкурентів (хард/софт/аспіраційні)
-- [research/screens/](./research/screens/) — екрани дослідження (тека заведена, контент з'явиться пізніше)
+- [research/notes/04-matrix.md](./research/notes/04-matrix.md) — матриця порівняння 5 конкурентів за осями з брифу
+- [research/screens/](./research/screens/) — скріни публічних сторінок конкурентів, зібрані для матриці
 - [_nav/tree.js](./_nav/tree.js) — дерево сторінок навігатора
 - [_nav/nav.js](./_nav/nav.js) — скрипт, що будує навігатор
 - [_nav/nav.css](./_nav/nav.css) — стилі навігатора
