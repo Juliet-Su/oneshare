@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneShare — Research</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-raised: #171a21;
+      --border: #272c36;
+      --text: #e7e9ee;
+      --text-muted: #9aa1ae;
+      --accent: #7dd3c0;
+      --accent-dim: #3a4a47;
+      --bad: #e0896b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, Segoe UI, Arial, sans-serif;
+      line-height: 1.55;
+      margin: 0;
+      padding: 48px 24px 96px;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header.hero {
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    header.hero h1 {
+      font-size: 2rem;
+      margin: 0 0 8px;
+    }
+    header.hero p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0;
+    }
+    section {
+      margin-bottom: 64px;
+    }
+    section h2 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      margin: 0 0 20px;
+    }
+    section h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 28px 0 10px;
+    }
+    p { color: var(--text); }
+    .muted { color: var(--text-muted); font-size: 0.92rem; }
+    code {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.9em;
+    }
+    .callout {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 0 0 20px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-raised);
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .src {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 0.82em;
+    }
+    .score {
+      display: inline-block;
+      min-width: 1.4em;
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    ol, ul { padding-left: 1.3em; }
+    li { margin-bottom: 10px; }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 16px 0 24px;
+    }
+    .gallery figure {
+      margin: 0;
+      width: 190px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .gallery figcaption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .gallery a { display: block; }
+    .finding {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .finding .label {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .finding .from {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>OneShare — Research</h1>
+      <p>Зведення кроків 03–06: конкуренти, бенчмарк найслабшого виміру ринку, UX-патерни ключової задачі й висновки з гіпотезами. Повний текст — у <code>research/research.md</code>.</p>
+    </header>
+
+    <div class="callout">
+      <strong>Джерела:</strong> усе зібрано з публічних сторінок — офіційні сайти, App Store/Google Play, скріншоти через вбудований браузер. Теки <code>research/screens/own/</code> (скріни власного акаунта) не існувало на жодному з кроків дослідження — нічого з особистого акаунта не використано. Де перевірки не було — прямо написано "дані не підтверджені".
+    </div>
+
+    <section id="competitors">
+      <h2>Конкуренти</h2>
+      <p>П'ять конкурентів, по 1–2 з кожної групи: <strong>The Saved</strong> і <strong>Sorti</strong> (ХАРД), <strong>Pinterest</strong> (СОФТ, міжнародний), <strong>Dinnerish</strong> (СОФТ, 🇺🇦), <strong>Readwise</strong> (АСПІРАЦІЙНІ).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Вісь</th>
+              <th>The Saved</th>
+              <th>Sorti</th>
+              <th>Pinterest</th>
+              <th>Dinnerish</th>
+              <th>Readwise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Перший екран</strong></td>
+              <td>Артистичний лендинг зі скульптурою, без пояснення механіки<span class="src">thesaved-site.png</span></td>
+              <td>Мокап "Recents", 2417 айтемів сіткою<span class="src">sorti-site.png</span></td>
+              <td>Українською "Створіть життя своєї мрії" — фокус на емоції<span class="src">pinterest-home.png</span></td>
+              <td>Реальний екран: "Collections / All recipes"<span class="src">dinnerish-appstore.png</span></td>
+              <td>"Get the most out of what you read" + Library<span class="src">readwise-home.png</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ключова задача з брифу</strong></td>
+              <td>Share → auto categorized, tagged, summarized<span class="src">thesaved.app, фетч 2026-12-02</span></td>
+              <td>Share → Sorti auto-categorizes<span class="src">letitsorti.com</span></td>
+              <td>Немає системного "Поділитися" як флоу<span class="src">pinterest-home.png</span></td>
+              <td>Tap Share → бібліотека зі списком інгредієнтів<span class="src">App Store, фетч 2026-12-02</span></td>
+              <td>Задача інша — імпорт вже зроблених нотаток<span class="src">readwise.io</span></td>
+            </tr>
+            <tr>
+              <td><strong>Швидкість і порядок</strong> (CLAUDE.md:23)</td>
+              <td>Порядок словами, швидкості немає<span class="src">thesaved.app</span></td>
+              <td>Обидва в заголовку, без цифр<span class="src">letitsorti.com</span></td>
+              <td>Не видно взагалі<span class="src">pinterest-home.png</span></td>
+              <td>Єдиний з конкретним числом: "in two taps"<span class="src">App Store</span></td>
+              <td>Порядок як ритуал, не миттєвість<span class="src">readwise.io</span></td>
+            </tr>
+            <tr>
+              <td><strong>Завершення задачі</strong></td>
+              <td>Самарі без дії<span class="src">App Store, відгук Tillybean6715</span></td>
+              <td>Дія в один тап: buy/book<span class="src">letitsorti.com</span></td>
+              <td>Переривається логін-стіною<span class="src">pinterest-search.png</span></td>
+              <td>Список покупок будується автоматично<span class="src">App Store</span></td>
+              <td>Навмисно відкладено (spaced repetition)<span class="src">readwise.io</span></td>
+            </tr>
+            <tr>
+              <td><strong>Мова інтерфейсу</strong></td>
+              <td>EN<span class="src">App Store</span></td>
+              <td>EN + 1; недоступний в укр. сторі на момент перевірки<span class="src">sorti-site.png</span></td>
+              <td>Автоматично українська повністю<span class="src">pinterest-home.png</span></td>
+              <td>UK (Ukrainian) — єдина<span class="src">App Store</span></td>
+              <td>EN<span class="src">readwise.io</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gallery">
+        <figure><a href="screens/thesaved-site.png"><img src="screens/thesaved-site.png" alt="The Saved — сайт"></a><figcaption>The Saved — сайт</figcaption></figure>
+        <figure><a href="screens/sorti-appstore.png"><img src="screens/sorti-appstore.png" alt="Sorti — App Store"></a><figcaption>Sorti — App Store</figcaption></figure>
+        <figure><a href="screens/pinterest-search.png"><img src="screens/pinterest-search.png" alt="Pinterest — логін-стіна"></a><figcaption>Pinterest — логін-стіна</figcaption></figure>
+        <figure><a href="screens/dinnerish-appstore.png"><img src="screens/dinnerish-appstore.png" alt="Dinnerish — App Store"></a><figcaption>Dinnerish — App Store</figcaption></figure>
+        <figure><a href="screens/readwise-home.png"><img src="screens/readwise-home.png" alt="Readwise — сайт"></a><figcaption>Readwise — сайт</figcaption></figure>
+      </div>
+
+      <h3>Три спільні патерни ринку</h3>
+      <ol>
+        <li>Автокатегоризація AI — стандарт очікування, не диференціатор: обидва ХАРД-конкуренти обіцяють "zero setup"/"no manual tagging".</li>
+        <li>Функціональність ховається за стіною — логіном або статичними скрінами в App Store; жоден не показує флоу прямо на лендингу.</li>
+        <li>Ніхто не підкріплює "швидкість" цифрою публічно, крім Dinnerish ("у два таписи").</li>
+      </ol>
+
+      <h3>Три відмінності</h3>
+      <ol>
+        <li>Мовна локалізація розділяє ринок навпіл — міжнародні ХАРД лише англійською, український SOFT лише українською.</li>
+        <li>Завершення задачі влаштовано по-різному — дія (Sorti/Dinnerish) vs самарі (The Saved) vs навмисна відкладена дія (Readwise).</li>
+        <li>Доступ без логіну дуже нерівномірний — Pinterest показує живий контент, решта лише маркетингові скріни.</li>
+      </ol>
+    </section>
+
+    <section id="benchmark">
+      <h2>Бенчмарк</h2>
+      <p>Найслабший вимір щодо головного для аудиторії з брифу — <strong>"швидкість збереження і порядок у бібліотеці"</strong> (CLAUDE.md:23). Жоден з п'яти конкурентів не дає переконливого видимого доказу цього.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Критерій</th>
+              <th>Shazam</th>
+              <th>Strava</th>
+              <th>Letterboxd</th>
+              <th>1Password</th>
+              <th>Apple Wallet</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Видимий процес під час дії</td>
+              <td><span class="score">5</span>"Listening…" анімація</td>
+              <td><span class="score">4</span>live-трекінг з сегмент-бейджем</td>
+              <td><span class="score">2</span>лише форма рейтингу</td>
+              <td><span class="score">5</span>спливаюча підказка з паролем</td>
+              <td><span class="score">4</span>слайд-анімація картки</td>
+            </tr>
+            <tr>
+              <td>2. Конкретна метрика швидкості</td>
+              <td><span class="score">3</span>"in seconds", без лічильника</td>
+              <td><span class="score">5</span>"-2s ahead" реальні секунди</td>
+              <td><span class="score">2</span>жодної цифри</td>
+              <td><span class="score">4</span>"with a tap"</td>
+              <td><span class="score">2</span>не заявлена</td>
+            </tr>
+            <tr>
+              <td>3. Миттєве підтвердження на тому ж екрані</td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">4</span></td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">5</span></td>
+            </tr>
+            <tr>
+              <td>4. Бібліотека структурована за замовчуванням</td>
+              <td><span class="score">5</span>Today/Last Week</td>
+              <td><span class="score">5</span>хронологічна стрічка</td>
+              <td><span class="score">5</span>Diary по місяцях</td>
+              <td><span class="score">5</span>готові категорії</td>
+              <td><span class="score">5</span>стос без папок</td>
+            </tr>
+            <tr>
+              <td>5. Дані в прев'ю без відкриття</td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">5</span></td>
+            </tr>
+            <tr>
+              <td>6. Порядок тримається при масштабі</td>
+              <td><span class="score">4</span></td>
+              <td><span class="score">4</span></td>
+              <td><span class="score">5</span>annual stats summaries</td>
+              <td><span class="score">5</span></td>
+              <td><span class="score" style="color:var(--bad)">3</span>~10–20 карток, не більше</td>
+            </tr>
+            <tr>
+              <td>7. Дія → результат в одному потоці</td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">4</span></td>
+              <td><span class="score">4</span></td>
+              <td><span class="score">5</span></td>
+              <td><span class="score">5</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gallery">
+        <figure><a href="screens/shazam-appstore.png"><img src="screens/shazam-appstore.png" alt="Shazam"></a><figcaption>Shazam</figcaption></figure>
+        <figure><a href="screens/strava-appstore.png"><img src="screens/strava-appstore.png" alt="Strava"></a><figcaption>Strava</figcaption></figure>
+        <figure><a href="screens/letterboxd-appstore.png"><img src="screens/letterboxd-appstore.png" alt="Letterboxd"></a><figcaption>Letterboxd</figcaption></figure>
+        <figure><a href="screens/1password-appstore.png"><img src="screens/1password-appstore.png" alt="1Password"></a><figcaption>1Password</figcaption></figure>
+        <figure><a href="screens/applewallet-site.png"><img src="screens/applewallet-site.png" alt="Apple Wallet"></a><figcaption>Apple Wallet</figcaption></figure>
+      </div>
+
+      <h3>Топ-3 механізми для MVP</h3>
+      <ol>
+        <li><strong>Видимий "активний" стан під час AI-обробки</strong> (як Shazam "Listening…", 5/5). Зараз у брифі є лише коротке підтвердження після обробки, без проміжного стану.</li>
+        <li><strong>Ключові дані в прев'ю картки без відкриття</strong> (1Password/Strava/Letterboxd/Apple Wallet — єдиний критерій із суцільними 5/5). Чотири принципово різні ніші сходяться в одному рішенні — сильний сигнал базової необхідності.</li>
+        <li><strong>Автогрупування за часом усередині категорії</strong> (Shazam Today/Last Week, Letterboxd — по місяцях). Підсилює порядок одразу, навіть коли категорія ще мало наповнена.</li>
+      </ol>
+
+      <h3>Один механізм, що не спрацює</h3>
+      <p><strong>Плаский стос без папок (Apple Wallet)</strong> — найнижча оцінка з п'яти саме на критерії масштабу (3/5): формат розрахований на ~10–20 елементів, а наша аудиторія зберігає щодня — обсяг швидко переросте цей формат.</p>
+    </section>
+
+    <section id="patterns">
+      <h2>Патерни</h2>
+      <p class="muted">Ключова задача одним реченням: користувач ділиться постом однією дією — і одразу знає, що він автоматично потрапив у правильну категорію бібліотеки, без ручного сортування.</p>
+
+      <p>З п'яти принципово різних UX-патернів захоплення контенту (share-sheet, буфер обміну, розширення браузера, переслати в бот/пошту, пасивне спостереження) найкраще лягає на наш контекст <strong>патерн 1 — перехоплення через системний share-sheet</strong>:</p>
+
+      <ol>
+        <li>Це вже визначальна механіка продукту в брифі — не вибір, а наявне рішення.</li>
+        <li>Прямо виконує ключову задачу за одну дію, без перемикання контексту.</li>
+        <li>Дає найбагатший payload (текст підпису, посилання, прев'ю) саме там, де він потрібен для AI-категоризації і розбору мультипостів — жоден інший патерн цей payload не зберігає повністю.</li>
+      </ol>
+
+      <p class="muted">Другий — патерн "пасивне спостереження" (скан скриншотів), але лише як запасний шлях, коли share-sheet не дав достатньо даних. Не підходить — патерн "розширення браузера": структурно непридатний, бо головні джерела (Instagram, TikTok, Threads) — нативні застосунки без DOM.</p>
+    </section>
+
+    <section id="conclusions">
+      <h2>Висновки</h2>
+
+      <div class="finding">
+        <div class="label">Прогалина 1 · з розділу Конкуренти</div>
+        <p>Жоден з п'яти ХАРД-конкурентів не підтверджує публічно розбір одного посту на кілька карток.</p>
+        <p class="from"><strong>Гіпотеза:</strong> це реальна, захищувана точка диференціації OneShare, а не сліпа зона дослідження — варто перевірити руками перед тим, як на неї покладатись.</p>
+      </div>
+
+      <div class="finding">
+        <div class="label">Прогалина 2 · з розділу Бенчмарк</div>
+        <p>Жоден конкурент не показує видимого процесу обробки під час збереження.</p>
+        <p class="from"><strong>Гіпотеза:</strong> видимий проміжний стан ("розбираю пост…") підвищить сприйняту швидкість і довіру незалежно від фактичної затримки AI-обробки.</p>
+      </div>
+
+      <div class="finding">
+        <div class="label">Прогалина 3 · з розділу Патерни</div>
+        <p>Обраний патерн (share-sheet) структурно залежить від того, чи платформи взагалі передають текст підпису — технічно не перевірено.</p>
+        <p class="from"><strong>Гіпотеза:</strong> якщо підпис недоступний, автокатегоризація й розбір мультипостів втрачають вхідні дані одразу — потрібна технічна перевірка до початку розробки.</p>
+      </div>
+
+      <div class="finding">
+        <div class="label">Прогалина 4 · з розділу Бенчмарк</div>
+        <p>"Порядок при масштабі" (сотні карток) у жодному з п'яти бенчмарків не підтверджено реальними числами.</p>
+        <p class="from"><strong>Гіпотеза:</strong> потрібно спроєктувати явний механізм підтримки порядку при зростанні бібліотеки, інакше є ризик повторити слабкість Apple Wallet.</p>
+      </div>
+
+      <div class="finding">
+        <div class="label">Прогалина 5 · з розділу Конкуренти</div>
+        <p>Рішення "мова інтерфейсу — українською-first" ґрунтується на відсутності локалізованих конкурентів, а не на підтвердженому попиті.</p>
+        <p class="from"><strong>Гіпотеза:</strong> відсутність конкурентів може означати і вільне поле, і відсутність попиту — варто окремо перевірити попит, перш ніж вважати мовну стратегію остаточно підтвердженою.</p>
+      </div>
+    </section>
+
+    <footer>
+      Повний текст із усіма цитатами й джерелами — <code>research/research.md</code>. Бриф продукту — <code>CLAUDE.md</code>.
+    </footer>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js" data-root="../" data-page="research/research.html"></script>
+</body>
+</html>

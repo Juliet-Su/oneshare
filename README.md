@@ -16,6 +16,7 @@
 - [index.html](./index.html) — стартова сторінка
 - [research/](./research/) — дослідження
 - [research/research.md](./research/research.md) — зведення кроків 03–06: конкуренти, бенчмарк, патерни, висновки
+- [research/research.html](./research/research.html) — та сама сторінка research.md у вигляді охайної HTML-сторінки зі скрінами
 - [research/notes/03-competitors.md](./research/notes/03-competitors.md) — аналіз конкурентів (хард/софт/аспіраційні)
 - [research/notes/04-matrix.md](./research/notes/04-matrix.md) — матриця порівняння 5 конкурентів за осями з брифу
 - [research/notes/05-benchmark.md](./research/notes/05-benchmark.md) — бенчмарк найслабшого виміру ринку на 5 продуктах поза категорією
