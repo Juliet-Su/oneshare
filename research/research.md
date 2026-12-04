@@ -96,7 +96,7 @@
 
 ## Прямі ХАРД-конкуренти — посилання
 
-Усі п'ять, із кроку 03 (`research/notes/03-competitors.md`, розділ 4). Де лендингу чи Google Play не знайдено — написано "—", не вигадано.
+Перші п'ять — із кроку 03 (`research/notes/03-competitors.md`, розділ 4). Решта — додатково знайдені пошуком (WebSearch/WebFetch, 2026-12-04), **лише для цієї таблиці, без включення в основне порівняння й матрицю** вище. Де лендингу чи Google Play не знайдено — написано "—", не вигадано.
 
 | Назва | Лендинг | App Store | Google Play |
 |---|---|---|---|
@@ -105,3 +105,10 @@
 | Sorti | [letitsorti.com](https://letitsorti.com/) | [App Store](https://go.sortiapp.com/d/website?store=ios&src=save_social_media) | [Google Play](https://go.sortiapp.com/d/website?store=android&src=save_social_media) |
 | MarkIt | [mark-it.co](https://mark-it.co/) | [App Store](https://apps.apple.com/app/id6791785501) | [Google Play](https://play.google.com/store/apps/details?id=co.mark.app) |
 | Sprink | [sprink.app](https://www.sprink.app/) | [App Store](https://apps.apple.com/us/app/sprink-save-everything/id6747450302) | — (лише iOS, за даними кроку 03) |
+| TapFold | [tapfold.com](https://tapfold.com/) | [App Store](https://apps.apple.com/app/tapfold/id6784698559) | — (лише iOS, Android у вейтлисті) |
+| Siloe | [siloe.app](https://siloe.app/) | [App Store](https://apps.apple.com/app/siloe/id6761395804) | [Google Play](https://play.google.com/store/apps/details?id=com.madebyelio.siloe) |
+| ARCHV | [getarchv.app](https://getarchv.app/) | [App Store](https://apps.apple.com/us/app/archv/id6760729121) | — (лише iOS, даних про Android не знайдено) |
+| Keepi | [keepiai.com](https://keepiai.com/) | — (бот у WhatsApp, без застосунку в сторі) | — (бот у WhatsApp, без застосунку в сторі) |
+| Pell | [pellbot.com](https://www.pellbot.com/) | — (бот у WhatsApp/Instagram, без застосунку в сторі) | — (бот у WhatsApp/Instagram, без застосунку в сторі) |
+
+Короткий штрих до кожного нового: **TapFold** — транскрибує відео й автотегує за темою, а не лише за підписом (iOS, безкоштовний). **Siloe** — радше імпортує вже наявні збереження з підключених акаунтів, ніж ловить через "Поділитися"; AI/семантичний пошук — платна фіча. **ARCHV** — повністю офлайн, без акаунту й хмари, безкоштовний. **Keepi** і **Pell** — не share-sheet, а "переслати в бот" (паттерн 4 з розділу ПАТЕРНИ): пересилаєш контент у WhatsApp/Instagram-бот, а не ділишся напряму із застосунком.
