@@ -185,17 +185,17 @@
 
     <section id="competitors">
       <h2>Конкуренти</h2>
-      <p>П'ять конкурентів, по 1–2 з кожної групи: <strong>The Saved</strong> і <strong>Sorti</strong> (ХАРД), <strong>Pinterest</strong> (СОФТ, міжнародний), <strong>Dinnerish</strong> (СОФТ, 🇺🇦), <strong>Readwise</strong> (АСПІРАЦІЙНІ).</p>
+      <p>П'ять конкурентів, по 1–2 з кожної групи: <strong>Kepp</strong> і <strong>The Saved</strong> (ХАРД), <strong>Pinterest</strong> і <strong>Dinnerish</strong> (СОФТ), <strong>Readwise</strong> (АСПІРАЦІЙНІ).</p>
 
-      <p class="muted">Матриця будувалася до ревізії ХАРД-групи від 2026-12-04, тож <strong>Kepp</strong> — найближчий до брифу конкурент — у ній відсутній. Висновки матриці він не спростовує: так само не показує швидкість цифрою, так само ховає функціонал за логіном, так само без української локалізації. Актуальна ХАРД-п'ятірка — у таблиці посилань унизу сторінки.</p>
+      <p class="muted">Матрицю перезібрано після ревізії ХАРД-групи від 2026-12-04: додано <strong>Kepp</strong> — найближчий до брифу конкурент, — прибрано Sorti (лишається в ХАРД-групі кроку 03). Доступ без логіну: застосунки Kepp, The Saved, Dinnerish, Readwise і веб-кабінет app.kepp.io — <strong>доступ обмежений</strong>; Pinterest єдиний показує живий контент без акаунту, хоч і під логін-стіною.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Вісь</th>
+              <th>Вісь (під наш продукт)</th>
+              <th>Kepp</th>
               <th>The Saved</th>
-              <th>Sorti</th>
               <th>Pinterest</th>
               <th>Dinnerish</th>
               <th>Readwise</th>
@@ -203,43 +203,43 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Перший екран</strong></td>
-              <td>Артистичний лендинг зі скульптурою, без пояснення механіки<span class="src">thesaved-site.png</span></td>
-              <td>Мокап "Recents", 2417 айтемів сіткою<span class="src">sorti-site.png</span></td>
+              <td><strong>Перший екран без логіну</strong></td>
+              <td>"Your Saves, Organized" + картки з логотипами джерел — механіку видно одразу<span class="src">kepp-site.png</span></td>
+              <td>Артистичний лендинг зі скульптурою, механіки немає взагалі<span class="src">thesaved-site.png</span></td>
               <td>Українською "Створіть життя своєї мрії" — фокус на емоції<span class="src">pinterest-home.png</span></td>
               <td>Реальний екран: "Collections / All recipes"<span class="src">dinnerish-appstore.png</span></td>
               <td>"Get the most out of what you read" + Library<span class="src">readwise-home.png</span></td>
             </tr>
             <tr>
-              <td><strong>Ключова задача з брифу</strong></td>
+              <td><strong>Ключова задача з брифу</strong> (поділитися → сам у правильній категорії)</td>
+              <td>Трьома кроками: Tap Share → Choose Kepp → Saved. "Groups your saves into collections on its own"<span class="src">kepp.io, фетч 2026-12-04</span></td>
               <td>Share → auto categorized, tagged, summarized<span class="src">thesaved.app, фетч 2026-12-02</span></td>
-              <td>Share → Sorti auto-categorizes<span class="src">letitsorti.com</span></td>
-              <td>Немає системного "Поділитися" як флоу<span class="src">pinterest-home.png</span></td>
-              <td>Tap Share → бібліотека зі списком інгредієнтів<span class="src">App Store, фетч 2026-12-02</span></td>
-              <td>Задача інша — імпорт вже зроблених нотаток<span class="src">readwise.io</span></td>
+              <td><strong>Не проходить</strong> — системного "Поділитися" як флоу немає<span class="src">pinterest-home.png</span></td>
+              <td>Tap Share → бібліотека зі списком інгредієнтів, але тільки рецепти<span class="src">App Store, фетч 2026-12-02</span></td>
+              <td><strong>Задача інша</strong> — імпорт вже зроблених нотаток<span class="src">readwise.io</span></td>
             </tr>
             <tr>
-              <td><strong>Швидкість і порядок</strong> (CLAUDE.md:23)</td>
+              <td><strong>«Швидкість збереження і порядок у бібліотеці»</strong> (CLAUDE.md:27)</td>
+              <td><strong>Обидва явно.</strong> "One tap from the share sheet"; "Skip the sorting."<span class="src">App Store · kepp-appstore.png</span></td>
               <td>Порядок словами, швидкості немає<span class="src">thesaved.app</span></td>
-              <td>Обидва в заголовку, без цифр<span class="src">letitsorti.com</span></td>
               <td>Не видно взагалі<span class="src">pinterest-home.png</span></td>
-              <td>Єдиний з конкретним числом: "in two taps"<span class="src">App Store</span></td>
+              <td>Обидва, швидкість у діях: "in two taps"<span class="src">App Store</span></td>
               <td>Порядок як ритуал, не миттєвість<span class="src">readwise.io</span></td>
             </tr>
             <tr>
-              <td><strong>Завершення задачі</strong></td>
-              <td>Самарі без дії<span class="src">App Store, відгук Tillybean6715</span></td>
-              <td>Дія в один тап: buy/book<span class="src">letitsorti.com</span></td>
-              <td>Переривається логін-стіною<span class="src">pinterest-search.png</span></td>
-              <td>Список покупок будується автоматично<span class="src">App Store</span></td>
-              <td>Навмисно відкладено (spaced repetition)<span class="src">readwise.io</span></td>
+              <td><strong>Як задача завершується</strong></td>
+              <td>Картка + пошук природною мовою. Пост "40 Easy Pasta Recipes!" — <strong>одна картка</strong>, не 40<span class="src">kepp-appstore.png</span></td>
+              <td>Структуроване самарі + Smart Shelf (збережений пошук)<span class="src">thesaved.app · відгук Tillybean6715</span></td>
+              <td><strong>Обривається</strong> логін-стіною<span class="src">pinterest-search.png</span></td>
+              <td>Доведено до дії: автосписок покупок<span class="src">App Store</span></td>
+              <td><strong>Навмисно відкладено</strong> (spaced repetition)<span class="src">readwise.io</span></td>
             </tr>
             <tr>
               <td><strong>Мова інтерфейсу</strong></td>
+              <td><strong>EN + російська</strong>, української немає<span class="src">App Store, фетч 2026-12-04</span></td>
               <td>EN<span class="src">App Store</span></td>
-              <td>EN + 1; недоступний в укр. сторі на момент перевірки<span class="src">sorti-site.png</span></td>
-              <td>Автоматично українська повністю<span class="src">pinterest-home.png</span></td>
-              <td>UK (Ukrainian) — єдина<span class="src">App Store</span></td>
+              <td>Повна українська автоматично<span class="src">pinterest-home.png</span></td>
+              <td><strong>UK</strong> — єдина мова<span class="src">App Store</span></td>
               <td>EN<span class="src">readwise.io</span></td>
             </tr>
           </tbody>
@@ -247,8 +247,9 @@
       </div>
 
       <div class="gallery">
+        <figure><a href="screens/kepp-site.png"><img src="screens/kepp-site.png" alt="Kepp — сайт"></a><figcaption>Kepp — сайт</figcaption></figure>
+        <figure><a href="screens/kepp-appstore.png"><img src="screens/kepp-appstore.png" alt="Kepp — App Store"></a><figcaption>Kepp — «40 рецептів» однією карткою</figcaption></figure>
         <figure><a href="screens/thesaved-site.png"><img src="screens/thesaved-site.png" alt="The Saved — сайт"></a><figcaption>The Saved — сайт</figcaption></figure>
-        <figure><a href="screens/sorti-appstore.png"><img src="screens/sorti-appstore.png" alt="Sorti — App Store"></a><figcaption>Sorti — App Store</figcaption></figure>
         <figure><a href="screens/pinterest-search.png"><img src="screens/pinterest-search.png" alt="Pinterest — логін-стіна"></a><figcaption>Pinterest — логін-стіна</figcaption></figure>
         <figure><a href="screens/dinnerish-appstore.png"><img src="screens/dinnerish-appstore.png" alt="Dinnerish — App Store"></a><figcaption>Dinnerish — App Store</figcaption></figure>
         <figure><a href="screens/readwise-home.png"><img src="screens/readwise-home.png" alt="Readwise — сайт"></a><figcaption>Readwise — сайт</figcaption></figure>
@@ -256,113 +257,133 @@
 
       <h3>Три спільні патерни ринку</h3>
       <ol>
-        <li>Автокатегоризація AI — стандарт очікування, не диференціатор: обидва ХАРД-конкуренти обіцяють "zero setup"/"no manual tagging".</li>
-        <li>Функціональність ховається за стіною — логіном або статичними скрінами в App Store; жоден не показує флоу прямо на лендингу.</li>
-        <li>Ніхто не підкріплює "швидкість" цифрою публічно, крім Dinnerish ("у два таписи").</li>
+        <li><strong>Автокатегоризація без ручного тегування — вхідний квиток, не перевага.</strong> Kepp: "No folders, no setup"; The Saved: "automatically categorized, tagged, and summarized". Те, що в брифі записано як ключова фіча, ринок уже вважає базою.</li>
+        <li><strong>Продукт показують, але не дають помацати</strong> — у чотирьох із п'яти жоден реальний екран не відкривається без акаунту.</li>
+        <li><strong>Швидкість рахують у діях, а не в секундах</strong> — Kepp "One tap from the share sheet", Dinnerish "in two taps". Секунди не називає ніхто, але лідери лічать кроки.</li>
       </ol>
 
       <h3>Три відмінності</h3>
       <ol>
-        <li>Мовна локалізація розділяє ринок навпіл — міжнародні ХАРД лише англійською, український SOFT лише українською.</li>
-        <li>Завершення задачі влаштовано по-різному — дія (Sorti/Dinnerish) vs самарі (The Saved) vs навмисна відкладена дія (Readwise).</li>
-        <li>Доступ без логіну дуже нерівномірний — Pinterest показує живий контент, решта лише маркетингові скріни.</li>
+        <li><strong>Мова розводить гравців по різних ринках</strong> — Kepp локалізувався в російську, не українську; Dinnerish — тільки українська; Pinterest має повну українську. Жоден ХАРД української не має.</li>
+        <li><strong>Завершення задачі влаштоване принципово по-різному</strong> — картка + пошук (Kepp, The Saved) vs доведення до дії (Dinnerish) vs навмисно відкладене повернення (Readwise) vs обрив логін-стіною (Pinterest).</li>
+        <li><strong>Одиниця збереження всюди одна — цілий пост.</strong> Промо-скрін Kepp із «40 Easy Pasta Recipes!» як однією карткою показує це буквально. Наш розбір на окремі картки — єдине місце, де одиниця збереження відрізняється від усього ринку.</li>
       </ol>
     </section>
 
     <section id="benchmark">
       <h2>Бенчмарк</h2>
-      <p>Найслабший вимір щодо головного для аудиторії з брифу — <strong>"швидкість збереження і порядок у бібліотеці"</strong> (CLAUDE.md:23). Жоден з п'яти конкурентів не дає переконливого видимого доказу цього.</p>
+      <p>Вісь із матриці — дослівна фраза аудиторії з брифу: <strong>«швидкість збереження і порядок у бібліотеці»</strong> (CLAUDE.md:27). Після появи Kepp діагноз уточнено: <strong>половина осі вже закрита ринком</strong> — Kepp пише "One tap from the share sheet", Dinnerish "in two taps". Слабка саме <strong>друга половина, «порядок»</strong>: усі зберігають пост цілком, тож порядок наводиться на рівні контейнера, а не того, що людині потрібно.</p>
+
+      <p class="muted"><strong>Чого не бачить людина:</strong> що станеться з бібліотекою на сотнях збережень і чи поверне їй застосунок потрібний рецепт, а не пост, усередині якого той рецепт десь лежить.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Критерій</th>
-              <th>Shazam</th>
-              <th>Strava</th>
-              <th>Letterboxd</th>
+              <th>Readwise</th>
+              <th>Spotify</th>
+              <th>Google Photos</th>
               <th>1Password</th>
-              <th>Apple Wallet</th>
+              <th>Shazam</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>1. Видимий процес під час дії</td>
+              <td><span class="score">2</span>імпорт фоновий</td>
+              <td><span class="score">2</span>не застосовно</td>
+              <td><span class="score">3</span>індикатор бекапу не в центрі</td>
+              <td><span class="score">5</span>підказка з готовим паролем</td>
               <td><span class="score">5</span>"Listening…" анімація</td>
-              <td><span class="score">4</span>live-трекінг з сегмент-бейджем</td>
-              <td><span class="score">2</span>лише форма рейтингу</td>
-              <td><span class="score">5</span>спливаюча підказка з паролем</td>
-              <td><span class="score">4</span>слайд-анімація картки</td>
             </tr>
             <tr>
-              <td>2. Конкретна метрика швидкості</td>
-              <td><span class="score">3</span>"in seconds", без лічильника</td>
-              <td><span class="score">5</span>"-2s ahead" реальні секунди</td>
-              <td><span class="score">2</span>жодної цифри</td>
-              <td><span class="score">4</span>"with a tap"</td>
+              <td>2. Швидкість, лічена в діях</td>
               <td><span class="score">2</span>не заявлена</td>
+              <td><span class="score">2</span>не заявлена</td>
+              <td><span class="score">2</span>не заявлена</td>
+              <td><span class="score">4</span>"with a tap"</td>
+              <td><span class="score">3</span>"in seconds", без лічильника</td>
             </tr>
             <tr>
               <td>3. Миттєве підтвердження на тому ж екрані</td>
-              <td><span class="score">5</span></td>
-              <td><span class="score">5</span></td>
+              <td><span class="score">3</span></td>
               <td><span class="score">4</span></td>
+              <td><span class="score">5</span>фото одразу в стрічці</td>
               <td><span class="score">5</span></td>
               <td><span class="score">5</span></td>
             </tr>
             <tr>
-              <td>4. Бібліотека структурована за замовчуванням</td>
-              <td><span class="score">5</span>Today/Last Week</td>
-              <td><span class="score">5</span>хронологічна стрічка</td>
-              <td><span class="score">5</span>Diary по місяцях</td>
+              <td>4. Структура виникає без дій користувача</td>
+              <td><span class="score">4</span>по книгах і джерелах</td>
+              <td><span class="score">5</span>Liked Songs, Daily Mix</td>
+              <td><span class="score">5</span>auto folders + stacks</td>
               <td><span class="score">5</span>готові категорії</td>
-              <td><span class="score">5</span>стос без папок</td>
+              <td><span class="score">5</span>Today / Last Week</td>
             </tr>
             <tr>
               <td>5. Дані в прев'ю без відкриття</td>
-              <td><span class="score">5</span></td>
+              <td><span class="score">4</span></td>
               <td><span class="score">5</span></td>
               <td><span class="score">5</span></td>
               <td><span class="score">5</span></td>
               <td><span class="score">5</span></td>
             </tr>
             <tr>
-              <td>6. Порядок тримається при масштабі</td>
-              <td><span class="score">4</span></td>
-              <td><span class="score">4</span></td>
-              <td><span class="score">5</span>annual stats summaries</td>
-              <td><span class="score">5</span></td>
-              <td><span class="score" style="color:var(--bad)">3</span>~10–20 карток, не більше</td>
+              <td><strong>6. Одиниця = потрібне, не контейнер</strong></td>
+              <td><span class="score">5</span>книга → хайлайти</td>
+              <td><span class="score">5</span>альбом → треки</td>
+              <td><span class="score">5</span>альбом → фото</td>
+              <td><span class="score">5</span>запис атомарний</td>
+              <td><span class="score">5</span>пісня атомарна</td>
             </tr>
             <tr>
-              <td>7. Дія → результат в одному потоці</td>
-              <td><span class="score">5</span></td>
-              <td><span class="score">4</span></td>
-              <td><span class="score">4</span></td>
-              <td><span class="score">5</span></td>
-              <td><span class="score">5</span></td>
+              <td>7. Порядок тримається при масштабі</td>
+              <td><span class="score">5</span>11 328 хайлайтів за 15 років</td>
+              <td><span class="score">5</span>каталог 100+ млн</td>
+              <td><span class="score">5</span>десятки тисяч фото</td>
+              <td><span class="score">5</span>сотні записів</td>
+              <td><span class="score">4</span>числом не підтверджено</td>
+            </tr>
+            <tr>
+              <td>8. Повернення природномовним запитом</td>
+              <td><span class="score">5</span>Ghostreader, MCP</td>
+              <td><span class="score">4</span>не описовий</td>
+              <td><span class="score">5</span>"Alice and me laughing"</td>
+              <td><span class="score">4</span>за назвою, не наміром</td>
+              <td><span class="score">3</span>історія, не запит</td>
+            </tr>
+            <tr>
+              <td><strong>Разом</strong></td>
+              <td><strong>30 / 40</strong></td>
+              <td><strong>32 / 40</strong></td>
+              <td><strong>35 / 40</strong></td>
+              <td><strong>38 / 40</strong></td>
+              <td><strong>35 / 40</strong></td>
             </tr>
           </tbody>
         </table>
       </div>
 
+      <p class="muted">Найсильніші саме на нашій слабкій половині (критерії 6–8): <strong>Google Photos</strong> і <strong>Readwise</strong> — обидва 15/15.</p>
+
       <div class="gallery">
-        <figure><a href="screens/shazam-appstore.png"><img src="screens/shazam-appstore.png" alt="Shazam"></a><figcaption>Shazam</figcaption></figure>
-        <figure><a href="screens/strava-appstore.png"><img src="screens/strava-appstore.png" alt="Strava"></a><figcaption>Strava</figcaption></figure>
-        <figure><a href="screens/letterboxd-appstore.png"><img src="screens/letterboxd-appstore.png" alt="Letterboxd"></a><figcaption>Letterboxd</figcaption></figure>
+        <figure><a href="screens/readwise-home.png"><img src="screens/readwise-home.png" alt="Readwise"></a><figcaption>Readwise</figcaption></figure>
+        <figure><a href="screens/spotify-appstore.png"><img src="screens/spotify-appstore.png" alt="Spotify"></a><figcaption>Spotify</figcaption></figure>
+        <figure><a href="screens/googlephotos-appstore.png"><img src="screens/googlephotos-appstore.png" alt="Google Photos"></a><figcaption>Google Photos — лише метадані</figcaption></figure>
         <figure><a href="screens/1password-appstore.png"><img src="screens/1password-appstore.png" alt="1Password"></a><figcaption>1Password</figcaption></figure>
-        <figure><a href="screens/applewallet-site.png"><img src="screens/applewallet-site.png" alt="Apple Wallet"></a><figcaption>Apple Wallet</figcaption></figure>
+        <figure><a href="screens/shazam-appstore.png"><img src="screens/shazam-appstore.png" alt="Shazam"></a><figcaption>Shazam</figcaption></figure>
       </div>
 
       <h3>Топ-3 механізми для MVP</h3>
       <ol>
-        <li><strong>Видимий "активний" стан під час AI-обробки</strong> (як Shazam "Listening…", 5/5). Зараз у брифі є лише коротке підтвердження після обробки, без проміжного стану.</li>
-        <li><strong>Ключові дані в прев'ю картки без відкриття</strong> (1Password/Strava/Letterboxd/Apple Wallet — єдиний критерій із суцільними 5/5). Чотири принципово різні ніші сходяться в одному рішенні — сильний сигнал базової необхідності.</li>
-        <li><strong>Автогрупування за часом усередині категорії</strong> (Shazam Today/Last Week, Letterboxd — по місяцях). Підсилює порядок одразу, навіть коли категорія ще мало наповнена.</li>
+        <li><strong>Одиниця зберігання — те, що потрібно людині, а не контейнер</strong> (Readwise: книга → хайлайти; Spotify: альбом → треки, обидва 5/5). Це рівно наш розділ 7, і два зрілих продукти доводять, що модель масштабується на десятки тисяч одиниць — тоді як жоден конкурент цього не робить.</li>
+        <li><strong>Згортання однорідного у стос замість потоку рівноправних карток</strong> (Google Photos: "automatically organizing duplicates and similar photos into photo stacks"). Знімає ризик, що 40 карток з одного посту заллють стрічку: елементи лишаються адресованими, але в стрічці займають одне місце.</li>
+        <li><strong>Повернення одним природномовним запитом</strong> (Google Photos, Readwise — обидва 5/5). У брифі це вже є, але еталони відповідають <strong>конкретним елементом</strong>, а не контейнером — без механізму 1 цей механізм не працює.</li>
       </ol>
 
       <h3>Один механізм, що не спрацює</h3>
-      <p><strong>Плаский стос без папок (Apple Wallet)</strong> — найнижча оцінка з п'яти саме на критерії масштабу (3/5): формат розрахований на ~10–20 елементів, а наша аудиторія зберігає щодня — обсяг швидко переросте цей формат.</p>
+      <p><strong>Алгоритмічні автодобірки на кшталт Spotify Daily Mix.</strong> Spotify будує їх на колаборативній фільтрації по мільйонах чужих бібліотек — у нас такого сигналу структурно немає: бібліотека приватна, односібна, на старті в ній десятки елементів. Плюс бриф свідомо відклав проактивне повернення на після MVP.</p>
     </section>
 
     <section id="patterns">
@@ -409,8 +430,8 @@
 
       <div class="finding">
         <div class="label">Прогалина 4 · з розділу Бенчмарк</div>
-        <p>"Порядок при масштабі" (сотні карток) у жодному з п'яти бенчмарків не підтверджено реальними числами.</p>
-        <p class="from"><strong>Гіпотеза:</strong> потрібно спроєктувати явний механізм підтримки порядку при зростанні бібліотеки, інакше є ризик повторити слабкість Apple Wallet.</p>
+        <p><strong>Закрито новим бенчмарком.</strong> Попередня версія фіксувала, що «порядок при масштабі» ніде не підтверджено числами. Після заміни бенчмарків це вже не так: Readwise (11 328 хайлайтів за 15 років), Spotify (каталог 100+ млн), Google Photos (десятки тисяч фото).</p>
+        <p class="from"><strong>Гіпотеза:</strong> порядок при масштабі тримається не на автокатегоризації, а на двох механізмах — атомарна одиниця зберігання плюс згортання однорідного у стос. Обидва треба закласти в MVP одразу: вбудувати їх пізніше означає переробляти модель даних.</p>
       </div>
 
       <div class="finding">
