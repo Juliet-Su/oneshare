@@ -91,3 +91,17 @@
 5. **Прогалина:** рішення "мова інтерфейсу — українською-first" (`CLAUDE.md` розділ 11) ґрунтується на відсутності локалізованих конкурентів, а не на підтвердженому попиті. Дані не підтверджені: чи українська аудиторія взагалі шукає рішення цього типу англійською мовою зараз.
    **Гіпотеза:** відсутність конкурентів в українській локалізації може означати як вільне поле, так і відсутність попиту — варто окремо перевірити попит (а не лише конкурентне поле), перш ніж вважати мовну стратегію остаточно підтвердженою.
    **Випливає з:** КОНКУРЕНТИ.
+
+---
+
+## Прямі ХАРД-конкуренти — посилання
+
+Усі п'ять, із кроку 03 (`research/notes/03-competitors.md`, розділ 4). Де лендингу чи Google Play не знайдено — написано "—", не вигадано.
+
+| Назва | Лендинг | App Store | Google Play |
+|---|---|---|---|
+| The Saved | [thesaved.app](https://thesaved.app) | [App Store](https://apps.apple.com/us/app/save-social-media-the-saved/id6769802849) | — (дані не підтверджені, окремого запису не знайдено) |
+| SavedIt | — (окремого лендингу не знайдено) | [App Store](https://apps.apple.com/us/app/savedit-save-social-posts/id6751158097) | [Google Play](https://play.google.com/store/apps/details?id=com.tanmaygupta.savedit&hl=en_US) |
+| Sorti | [letitsorti.com](https://letitsorti.com/) | [App Store](https://go.sortiapp.com/d/website?store=ios&src=save_social_media) | [Google Play](https://go.sortiapp.com/d/website?store=android&src=save_social_media) |
+| MarkIt | [mark-it.co](https://mark-it.co/) | [App Store](https://apps.apple.com/app/id6791785501) | [Google Play](https://play.google.com/store/apps/details?id=co.mark.app) |
+| Sprink | [sprink.app](https://www.sprink.app/) | [App Store](https://apps.apple.com/us/app/sprink-save-everything/id6747450302) | — (лише iOS, за даними кроку 03) |
