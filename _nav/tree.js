@@ -10,7 +10,32 @@ window.NAV_TREE = [
   {
     branch: "Ресерч",
     pages: [
-      { title: "Research", path: "research/research.html" }
+      {
+        title: "Research",
+        path: "research/research.html",
+        children: [
+          { title: "Звідки дані", path: "research/research.html#sources" },
+          {
+            title: "1. Конкуренти",
+            path: "research/research.html#competitors",
+            children: [
+              { title: "Матриця", path: "research/research.html#matrix" },
+              { title: "Патерни ринку", path: "research/research.html#patterns-market" },
+              { title: "Відмінності", path: "research/research.html#differences" }
+            ]
+          },
+          {
+            title: "2. Бенчмарк",
+            path: "research/research.html#benchmark",
+            children: [
+              { title: "Вимір", path: "research/research.html#dimension" },
+              { title: "Три механізми", path: "research/research.html#mechanisms" }
+            ]
+          },
+          { title: "3. Патерни", path: "research/research.html#patterns" },
+          { title: "4. Висновки", path: "research/research.html#conclusions" }
+        ]
+      }
     ]
   }
 ];

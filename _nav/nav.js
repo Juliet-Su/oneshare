@@ -21,7 +21,9 @@
   function renderPage(page, depth) {
     var li = document.createElement('li');
     li.className = 'nav-page';
-    li.style.paddingLeft = (depth * 14) + 'px';
+    // Відступ додає кожен рівень окремо: вкладений список уже лежить
+    // усередині батьківського li, тож множити на depth не можна — подвоїться.
+    li.style.paddingLeft = (depth ? 14 : 0) + 'px';
 
     var a = document.createElement('a');
     a.href = root + page.path;

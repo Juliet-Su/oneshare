@@ -31,52 +31,18 @@
     }
 
     .shell {
-      display: flex;
-      align-items: flex-start;
-      gap: 40px;
-      max-width: 1180px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 40px 28px 120px;
     }
 
-    /* ---- ліва навігація по розділах ---- */
-    .toc {
-      position: sticky;
-      top: 40px;
-      flex: 0 0 190px;
-      font-size: 13.5px;
-    }
-    .toc-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .toc ol {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-left: 2px solid var(--border);
-    }
-    .toc li a {
-      display: block;
-      padding: 6px 0 6px 14px;
-      margin-left: -2px;
-      border-left: 2px solid transparent;
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .toc li a:hover { color: var(--text); }
-    .toc li a.active {
+    /* активний розділ у боковому навігаторі репо */
+    #site-nav a.section-active {
       color: var(--accent);
-      border-left-color: var(--accent);
       font-weight: 600;
     }
-    .toc .sub a { padding-left: 26px; font-size: 12.5px; }
 
-    /* ---- контент ---- */
-    .content { flex: 1 1 auto; min-width: 0; max-width: 860px; }
+    .content { min-width: 0; }
 
     header.hero { margin-bottom: 36px; }
     header.hero h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
@@ -239,32 +205,12 @@
     }
 
     @media (max-width: 900px) {
-      .shell { flex-direction: column; gap: 24px; padding: 28px 18px 80px; }
-      .toc { position: static; flex: none; width: 100%; }
-      .toc ol { display: flex; flex-wrap: wrap; gap: 4px; border-left: none; }
-      .toc li a { border-left: none; padding: 5px 10px; background: var(--surface); border-radius: 5px; }
-      .toc .sub { display: none; }
+      .shell { padding: 28px 18px 80px; }
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <aside class="toc">
-      <div class="toc-title">Розділи</div>
-      <ol>
-        <li><a href="#sources">Звідки дані</a></li>
-        <li><a href="#competitors">1. Конкуренти</a></li>
-        <li class="sub"><a href="#matrix">Матриця</a></li>
-        <li class="sub"><a href="#patterns-market">Патерни ринку</a></li>
-        <li class="sub"><a href="#differences">Відмінності</a></li>
-        <li><a href="#benchmark">2. Бенчмарк</a></li>
-        <li class="sub"><a href="#dimension">Вимір</a></li>
-        <li class="sub"><a href="#mechanisms">Три механізми</a></li>
-        <li><a href="#patterns">3. Патерни</a></li>
-        <li><a href="#conclusions">4. Висновки</a></li>
-      </ol>
-    </aside>
-
     <div class="content">
       <header class="hero">
         <h1>OneShare — Research</h1>
@@ -559,13 +505,20 @@
     </div>
   </div>
 
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js" data-root="../" data-page="research/research.html"></script>
+
   <script>
-    // підсвічування активного розділу в лівій навігації
+    // Підсвічує активний розділ серед вкладених пунктів навігатора.
+    // Виконується після nav.js, бо посилання з'являються в DOM лише там.
     (function () {
-      var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+      var links = Array.prototype.slice.call(
+        document.querySelectorAll('#site-nav a[href*="#"]')
+      );
       var targets = links
         .map(function (a) {
-          var el = document.querySelector(a.getAttribute('href'));
+          var hash = a.getAttribute('href').split('#')[1];
+          var el = hash && document.getElementById(hash);
           return el ? { link: a, el: el } : null;
         })
         .filter(Boolean);
@@ -573,20 +526,18 @@
 
       function sync() {
         var top = window.scrollY + 90;
-        var current = targets[0];
+        var current = null;
         targets.forEach(function (t) {
           if (t.el.offsetTop <= top) current = t;
         });
-        links.forEach(function (a) { a.classList.remove('active'); });
-        current.link.classList.add('active');
+        links.forEach(function (a) { a.classList.remove('section-active'); });
+        if (current) current.link.classList.add('section-active');
       }
+
       window.addEventListener('scroll', sync, { passive: true });
       window.addEventListener('resize', sync);
       sync();
     })();
   </script>
-
-  <script src="../_nav/tree.js"></script>
-  <script src="../_nav/nav.js" data-root="../" data-page="research/research.html"></script>
 </body>
 </html>
