@@ -6,543 +6,585 @@
   <title>OneShare — Research</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --bg-raised: #171a21;
-      --border: #272c36;
-      --text: #e7e9ee;
-      --text-muted: #9aa1ae;
-      --accent: #7dd3c0;
-      --accent-dim: #3a4a47;
-      --bad: #e0896b;
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --surface-2: #eef1f5;
+      --border: #e3e6ea;
+      --border-strong: #cfd4da;
+      --text: #1a1d21;
+      --muted: #6b7280;
+      --accent: #2f54c9;
+      --accent-soft: #eaeefb;
+      --good: #1d7a4c;
+      --warn: #a8560a;
+      --bad: #b3341f;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, Segoe UI, Arial, sans-serif;
-      line-height: 1.55;
+      font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
       margin: 0;
-      padding: 48px 24px 96px;
+      font-size: 15px;
     }
-    .page {
-      max-width: 920px;
+
+    .shell {
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 40px 28px 120px;
     }
-    header.hero {
-      margin-bottom: 48px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+
+    /* ---- ліва навігація по розділах ---- */
+    .toc {
+      position: sticky;
+      top: 40px;
+      flex: 0 0 190px;
+      font-size: 13.5px;
     }
-    header.hero h1 {
-      font-size: 2rem;
-      margin: 0 0 8px;
+    .toc-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
-    header.hero p {
-      color: var(--text-muted);
-      max-width: 640px;
+    .toc ol {
+      list-style: none;
       margin: 0;
+      padding: 0;
+      border-left: 2px solid var(--border);
     }
-    section {
-      margin-bottom: 64px;
+    .toc li a {
+      display: block;
+      padding: 6px 0 6px 14px;
+      margin-left: -2px;
+      border-left: 2px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
     }
-    section h2 {
-      font-size: 1.5rem;
+    .toc li a:hover { color: var(--text); }
+    .toc li a.active {
       color: var(--accent);
-      border-left: 3px solid var(--accent);
-      padding-left: 12px;
-      margin: 0 0 20px;
+      border-left-color: var(--accent);
+      font-weight: 600;
     }
-    section h3 {
-      font-size: 1.05rem;
-      color: var(--text);
-      margin: 28px 0 10px;
+    .toc .sub a { padding-left: 26px; font-size: 12.5px; }
+
+    /* ---- контент ---- */
+    .content { flex: 1 1 auto; min-width: 0; max-width: 860px; }
+
+    header.hero { margin-bottom: 36px; }
+    header.hero h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
+    header.hero .lede { color: var(--muted); margin: 0; }
+
+    section { margin-bottom: 64px; scroll-margin-top: 28px; }
+    h2 {
+      font-size: 21px;
+      margin: 0 0 6px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--text);
+      letter-spacing: -0.01em;
     }
-    p { color: var(--text); }
-    .muted { color: var(--text-muted); font-size: 0.92rem; }
+    h3 { font-size: 16px; margin: 32px 0 10px; }
+    h4 { font-size: 14px; margin: 22px 0 6px; color: var(--muted); font-weight: 600; }
+    p { margin: 0 0 14px; }
+
     code {
-      background: var(--bg-raised);
-      border: 1px solid var(--border);
+      background: var(--surface-2);
       border-radius: 4px;
-      padding: 1px 6px;
-      font-size: 0.9em;
+      padding: 1px 5px;
+      font-size: 0.88em;
+      font-family: ui-monospace, "SF Mono", Consolas, monospace;
     }
+
     .callout {
-      background: var(--bg-raised);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       border-radius: 6px;
-      padding: 14px 18px;
-      margin: 0 0 20px;
-      font-size: 0.95rem;
-      color: var(--text-muted);
+      padding: 16px 20px;
+      margin: 0 0 28px;
     }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout.plain { border-left-color: var(--border-strong); }
+
+    .note {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0 0 18px;
+    }
+
+    /* ---- таблиці ---- */
     .table-wrap {
       overflow-x: auto;
-      margin: 0 0 24px;
       border: 1px solid var(--border);
       border-radius: 8px;
+      margin: 0 0 16px;
     }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      font-size: 0.88rem;
-      min-width: 720px;
-    }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 860px; }
     th, td {
       border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
+      border-right: 1px solid var(--border);
+      padding: 11px 13px;
       text-align: left;
       vertical-align: top;
     }
-    th {
-      background: var(--bg-raised);
-      color: var(--accent);
+    th:last-child, td:last-child { border-right: none; }
+    tbody tr:last-child td { border-bottom: none; }
+    thead th {
+      background: var(--surface-2);
       font-weight: 600;
       white-space: nowrap;
+      position: sticky;
+      top: 0;
     }
-    tr:last-child td { border-bottom: none; }
+    tbody th, td.axis {
+      background: var(--surface);
+      font-weight: 600;
+      width: 160px;
+      min-width: 160px;
+    }
+    tbody tr:hover td { background: #fcfcfd; }
+    tbody tr:hover td.axis { background: var(--surface-2); }
+
     .src {
       display: block;
-      margin-top: 4px;
-      color: var(--text-muted);
-      font-size: 0.82em;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.45;
     }
-    .score {
+    .yes { color: var(--good); font-weight: 600; }
+    .no { color: var(--bad); font-weight: 600; }
+    .partial { color: var(--warn); font-weight: 600; }
+
+    .tag {
       display: inline-block;
-      min-width: 1.4em;
-      text-align: center;
-      font-weight: 700;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
       color: var(--accent);
-      margin-right: 6px;
+      font-weight: 700;
+      vertical-align: middle;
     }
-    ol, ul { padding-left: 1.3em; }
+
+    /* ---- списки ---- */
+    ol, ul { padding-left: 20px; margin: 0 0 16px; }
     li { margin-bottom: 10px; }
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin: 16px 0 24px;
-    }
-    .gallery figure {
-      margin: 0;
-      width: 190px;
-    }
-    .gallery img {
-      width: 100%;
-      height: 130px;
-      object-fit: cover;
-      object-position: top;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-    .gallery figcaption {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-    .gallery a { display: block; }
-    .finding {
-      background: var(--bg-raised);
+
+    /* ---- блоки механізмів / висновків ---- */
+    .cards { display: grid; gap: 14px; margin-bottom: 18px; }
+    .card {
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 16px 20px;
-      margin-bottom: 14px;
+      background: var(--bg);
     }
-    .finding .label {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+    .card.flag { background: var(--surface); border-left: 3px solid var(--accent); }
+    .card.negative { border-left: 3px solid var(--bad); background: #fdf8f7; }
+    .card h4 { margin: 0 0 8px; color: var(--text); font-size: 15px; }
+    .card p { margin: 0 0 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card .why { font-size: 13.5px; color: var(--muted); }
+    .card .from {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
     }
-    .finding .from {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      margin-top: 6px;
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 8px;
+      flex: none;
     }
+
+    /* ---- галерея ---- */
+    .gallery { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 8px; }
+    .gallery figure { margin: 0; width: 158px; }
+    .gallery img {
+      width: 100%; height: 108px;
+      object-fit: cover; object-position: top;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: block;
+      background: var(--surface-2);
+    }
+    .gallery img:hover { border-color: var(--accent); }
+    .gallery figcaption { margin-top: 6px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.35; }
+
     footer {
-      margin-top: 64px;
-      padding-top: 24px;
       border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.85rem;
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .shell { flex-direction: column; gap: 24px; padding: 28px 18px 80px; }
+      .toc { position: static; flex: none; width: 100%; }
+      .toc ol { display: flex; flex-wrap: wrap; gap: 4px; border-left: none; }
+      .toc li a { border-left: none; padding: 5px 10px; background: var(--surface); border-radius: 5px; }
+      .toc .sub { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="hero">
-      <h1>OneShare — Research</h1>
-      <p>Зведення кроків 03–06: конкуренти, бенчмарк найслабшого виміру ринку, UX-патерни ключової задачі й висновки з гіпотезами. Повний текст — у <code>research/research.md</code>.</p>
-    </header>
+  <div class="shell">
+    <aside class="toc">
+      <div class="toc-title">Розділи</div>
+      <ol>
+        <li><a href="#sources">Звідки дані</a></li>
+        <li><a href="#competitors">1. Конкуренти</a></li>
+        <li class="sub"><a href="#matrix">Матриця</a></li>
+        <li class="sub"><a href="#patterns-market">Патерни ринку</a></li>
+        <li class="sub"><a href="#differences">Відмінності</a></li>
+        <li><a href="#benchmark">2. Бенчмарк</a></li>
+        <li class="sub"><a href="#dimension">Вимір</a></li>
+        <li class="sub"><a href="#mechanisms">Три механізми</a></li>
+        <li><a href="#patterns">3. Патерни</a></li>
+        <li><a href="#conclusions">4. Висновки</a></li>
+      </ol>
+    </aside>
 
-    <div class="callout">
-      <strong>Джерела:</strong> усе зібрано з публічних сторінок — офіційні сайти, App Store/Google Play, скріншоти через вбудований браузер. Теки <code>research/screens/own/</code> (скріни власного акаунта) не існувало на жодному з кроків дослідження — нічого з особистого акаунта не використано. Де перевірки не було — прямо написано "дані не підтверджені".
+    <div class="content">
+      <header class="hero">
+        <h1>OneShare — Research</h1>
+        <p class="lede">Зведення кроків 03–06: конкуренти, бенчмарк найслабшого виміру ринку, UX-патерни ключової задачі й висновки з гіпотезами. Усі чотири нотатки станом після ревізій 2026-12-04. Повний текст — <code>research/research.md</code>.</p>
+      </header>
+
+      <section id="sources">
+        <h2>Звідки взяті дані</h2>
+        <div class="callout">
+          <p><strong>Усе в цьому документі — з публічних джерел:</strong> офіційні сайти компаній, сторінки застосунків в App Store і Google Play, описи й історія версій, відгуки, політики конфіденційності. Скріншоти знято з відкритих сторінок через браузер.</p>
+          <p><strong>Нічого з власного акаунта користувача не використано.</strong> Теки <code>research/screens/own/</code> не існувало на жодному з кроків 03–06 і немає зараз — перевірено перед кожним кроком і ще раз перед публікацією цієї сторінки. Кабінети конкурентів закриті логіном і не відкривалися; де екран недоступний без акаунту, написано <strong>«доступ обмежений»</strong>.</p>
+          <p>Де перевірки не було або факт не підтверджений прямим джерелом — написано словами <strong>«дані не підтверджені»</strong>. Нічого не вигадано.</p>
+        </div>
+      </section>
+
+      <section id="competitors">
+        <h2>1. Конкуренти</h2>
+
+        <h3 id="matrix">Матриця (крок 04)</h3>
+        <p>П'ятеро зі списку кроку 03 після його ревізії, по 1–2 з кожної групи: <strong>Kepp</strong> і <strong>The Saved</strong> (ХАРД), <strong>Pinterest</strong> і <strong>Dinnerish</strong> (СОФТ), <strong>Readwise</strong> (АСПІРАЦІЙНІ).</p>
+        <p class="note">Матрицю перезібрано 2026-12-04: додано Kepp — найближчий до брифу конкурент, якого в першій версії не було; Sorti прибрано з п'ятірки матриці, але він лишається в ХАРД-групі кроку 03.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Вісь (під наш продукт)</th>
+                <th>Kepp <span class="tag">ХАРД</span></th>
+                <th>The Saved <span class="tag">ХАРД</span></th>
+                <th>Pinterest <span class="tag">СОФТ</span></th>
+                <th>Dinnerish <span class="tag">СОФТ</span></th>
+                <th>Readwise <span class="tag">АСПІР.</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="axis">Перший екран без логіну</td>
+                <td>«Your Saves, Organized» + картки з логотипами джерел — механіку видно одразу<span class="src">research/screens/kepp-site.png</span></td>
+                <td>Артистичний лендинг зі скульптурою, механіки немає взагалі<span class="src">research/screens/thesaved-site.png</span></td>
+                <td>Українською «Створіть життя своєї мрії» — фокус на емоції<span class="src">research/screens/pinterest-home.png</span></td>
+                <td>Реальний екран застосунку: «Collections / All recipes»<span class="src">research/screens/dinnerish-appstore.png</span></td>
+                <td>«Get the most out of what you read» + мокап Library<span class="src">research/screens/readwise-home.png</span></td>
+              </tr>
+              <tr>
+                <td class="axis">Ключова задача з брифу<br><span style="font-weight:400;color:var(--muted);font-size:12px">поділитися → сам у правильній категорії</span></td>
+                <td><span class="yes">Проходить.</span> Трьома кроками: Tap Share → Choose Kepp → Saved. «Kepp groups your saves into collections on its own»<span class="src">текст kepp.io, фетч 2026-12-04</span></td>
+                <td><span class="yes">Проходить.</span> «Share directly from Instagram, TikTok… automatically categorized, tagged, and summarized»<span class="src">текст thesaved.app, фетч 2026-12-02</span></td>
+                <td><span class="no">Не проходить</span> — системного «Поділитися» як головного флоу немає<span class="src">research/screens/pinterest-home.png</span></td>
+                <td><span class="partial">Частково</span> — проходить, але тільки для рецептів<span class="src">опис в App Store, фетч 2026-12-02</span></td>
+                <td><span class="no">Задача інша</span> — імпорт уже зроблених нотаток<span class="src">текст readwise.io</span></td>
+              </tr>
+              <tr>
+                <td class="axis">«Швидкість збереження і порядок у бібліотеці»<br><span style="font-weight:400;color:var(--muted);font-size:12px">дослівна фраза аудиторії, CLAUDE.md:27</span></td>
+                <td><span class="yes">Обидва явно.</span> «One tap from the share sheet and it's saved»; «Skip the sorting»<span class="src">опис в App Store · research/screens/kepp-appstore.png</span></td>
+                <td><span class="partial">Лише порядок</span> — словами («Everything is organized for you by default»), швидкості немає<span class="src">текст thesaved.app</span></td>
+                <td><span class="no">Не видно взагалі</span><span class="src">research/screens/pinterest-home.png</span></td>
+                <td><span class="yes">Обидва</span>, швидкість лічена в діях: «in two taps»<span class="src">опис в App Store</span></td>
+                <td><span class="partial">Порядок як ритуал</span>, не миттєвість: «Review the best parts easily through a daily email»<span class="src">текст readwise.io</span></td>
+              </tr>
+              <tr>
+                <td class="axis">Як задача завершується</td>
+                <td>Картка + пошук природною мовою. Пост «40 Easy Pasta Recipes!» збережено <strong>однією карткою</strong> з трьома тегами, не сорока<span class="src">research/screens/kepp-appstore.png</span></td>
+                <td>Структуроване самарі + Smart Shelf (збережений пошук)<span class="src">текст thesaved.app · App Store, відгук Tillybean6715</span></td>
+                <td><span class="no">Обривається</span> логін-модалкою «Увійдіть, щоб знайти більше ідей саме для вас»<span class="src">research/screens/pinterest-search.png</span></td>
+                <td>Доведено до дії: автоматичний список покупок<span class="src">опис в App Store</span></td>
+                <td><strong>Навмисно відкладено</strong> — spaced repetition повертає хайлайт пізніше<span class="src">текст readwise.io</span></td>
+              </tr>
+              <tr>
+                <td class="axis">Мова інтерфейсу</td>
+                <td><strong>EN + російська</strong>, української немає<span class="src">App Store, Languages: English and Russian; історія версій 1.3.0 — «Plus Russian localization»</span></td>
+                <td>EN<span class="src">App Store, LANGUAGE: EN</span></td>
+                <td>Повна українська автоматично<span class="src">research/screens/pinterest-home.png</span></td>
+                <td><strong>UK</strong> — єдина мова застосунку<span class="src">App Store, LANGUAGE: Ukrainian</span></td>
+                <td>EN<span class="src">readwise.io</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout plain">
+          <p><strong>Доступ без логіну.</strong> Застосунки Kepp, The Saved, Dinnerish, Readwise і веб-кабінет <code>app.kepp.io</code> — <strong>доступ обмежений</strong>: усередину видно лише через скріни в сторі й маркетинг. Pinterest — єдиний у вибірці, де без акаунту видно живий контент, хоч і під логін-стіною.</p>
+        </div>
+
+        <div class="gallery">
+          <figure><a href="screens/kepp-site.png"><img src="screens/kepp-site.png" alt="Kepp — сайт"></a><figcaption>Kepp — сайт</figcaption></figure>
+          <figure><a href="screens/kepp-appstore.png"><img src="screens/kepp-appstore.png" alt="Kepp — App Store"></a><figcaption>Kepp — «40 рецептів» однією карткою</figcaption></figure>
+          <figure><a href="screens/thesaved-site.png"><img src="screens/thesaved-site.png" alt="The Saved — сайт"></a><figcaption>The Saved — сайт</figcaption></figure>
+          <figure><a href="screens/pinterest-search.png"><img src="screens/pinterest-search.png" alt="Pinterest — логін-стіна"></a><figcaption>Pinterest — логін-стіна</figcaption></figure>
+          <figure><a href="screens/dinnerish-appstore.png"><img src="screens/dinnerish-appstore.png" alt="Dinnerish — App Store"></a><figcaption>Dinnerish — App Store</figcaption></figure>
+          <figure><a href="screens/readwise-home.png"><img src="screens/readwise-home.png" alt="Readwise — сайт"></a><figcaption>Readwise — сайт</figcaption></figure>
+        </div>
+
+        <h3 id="patterns-market">Три спільні патерни ринку</h3>
+        <div class="cards">
+          <div class="card">
+            <h4><span class="num">1</span>Автокатегоризація без ручного тегування — вхідний квиток, а не перевага</h4>
+            <p>Kepp: «No folders, no setup»; The Saved: «automatically categorized, tagged, and summarized»; Dinnerish робить те саме у своїй вертикалі. Те, що в нашому брифі записано як ключова фіча, ринок уже вважає базою.</p>
+            <p class="from">Джерело: research/notes/04-matrix.md</p>
+          </div>
+          <div class="card">
+            <h4><span class="num">2</span>Продукт показують, але не дають помацати</h4>
+            <p>У чотирьох із п'яти жоден реальний екран не відкривається без акаунту; комунікація тримається на статичних скрінах зі стору.</p>
+            <p class="from">Джерело: research/notes/04-matrix.md</p>
+          </div>
+          <div class="card">
+            <h4><span class="num">3</span>Швидкість рахують у діях, а не в секундах</h4>
+            <p>Kepp — «One tap from the share sheet», Dinnerish — «in two taps». Секунди не називає ніхто, але лідери вже лічать кроки.</p>
+            <p class="from">Джерело: research/notes/04-matrix.md</p>
+          </div>
+        </div>
+
+        <h3 id="differences">Три відмінності</h3>
+        <div class="cards">
+          <div class="card">
+            <h4><span class="num">1</span>Мова розводить гравців по різних ринках</h4>
+            <p>Найсильніший конкурент Kepp локалізувався в <strong>російську</strong>, не українську; Dinnerish — тільки українська; Pinterest має повну українську автоматично. Жоден ХАРД-конкурент української не має.</p>
+            <p class="from">Джерело: research/notes/04-matrix.md</p>
+          </div>
+          <div class="card">
+            <h4><span class="num">2</span>Завершення задачі влаштоване принципово по-різному</h4>
+            <p>Картка + пошук (Kepp, The Saved) vs доведення до дії (Dinnerish) vs навмисно відкладене повернення (Readwise) vs обрив логін-стіною (Pinterest).</p>
+            <p class="from">Джерело: research/notes/04-matrix.md</p>
+          </div>
+          <div class="card flag">
+            <h4><span class="num">3</span>Одиниця збереження всюди одна — цілий пост</h4>
+            <p>Промо-скрін Kepp із постом «40 Easy Pasta Recipes!» як однією карткою показує це буквально. Наш розбір на окремі картки — єдине місце, де одиниця збереження відрізняється від усього ринку.</p>
+            <p class="from">Джерело: research/screens/kepp-appstore.png</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="benchmark">
+        <h2>2. Бенчмарк</h2>
+
+        <h3 id="dimension">Вимір (крок 05)</h3>
+        <p>Вісь із матриці — дослівна фраза аудиторії з брифу: <strong>«швидкість збереження і порядок у бібліотеці»</strong> (<code>CLAUDE.md:27</code>).</p>
+        <p>Після появи Kepp у матриці діагноз уточнено: <strong>половина осі вже закрита ринком.</strong> Kepp і Dinnerish заявляють швидкість у діях, і це працює. Слабка — <strong>друга половина, «порядок»</strong>: усі зберігають пост цілком, тож порядок наводиться на рівні контейнера, а не того, що людині потрібно.</p>
+
+        <div class="callout">
+          <p><strong>Чого не бачить людина:</strong> що станеться з бібліотекою на сотнях збережень і чи поверне їй застосунок <strong>потрібний рецепт</strong>, а не пост, усередині якого той рецепт десь лежить.</p>
+          <p class="from" style="margin-top:8px;font-size:12px;color:var(--muted)">Джерело: research/notes/05-benchmark.md</p>
+        </div>
+
+        <p>Бенчмарки — п'ять продуктів, що розв'язують саме це: <strong>Readwise</strong> (книга → хайлайти), <strong>Spotify</strong> (альбом → треки), <strong>Google Photos</strong>, <strong>1Password</strong>, <strong>Shazam</strong>. Оцінка за вісьмома критеріями; найсильніші на слабкій половині (критерії 6–8) — Google Photos і Readwise, обидва 15/15.</p>
+
+        <div class="gallery">
+          <figure><a href="screens/readwise-home.png"><img src="screens/readwise-home.png" alt="Readwise"></a><figcaption>Readwise — книга → хайлайти</figcaption></figure>
+          <figure><a href="screens/spotify-appstore.png"><img src="screens/spotify-appstore.png" alt="Spotify"></a><figcaption>Spotify — альбом → треки</figcaption></figure>
+          <figure><a href="screens/googlephotos-appstore.png"><img src="screens/googlephotos-appstore.png" alt="Google Photos"></a><figcaption>Google Photos — лише метадані лістингу</figcaption></figure>
+          <figure><a href="screens/1password-appstore.png"><img src="screens/1password-appstore.png" alt="1Password"></a><figcaption>1Password</figcaption></figure>
+          <figure><a href="screens/shazam-appstore.png"><img src="screens/shazam-appstore.png" alt="Shazam"></a><figcaption>Shazam</figcaption></figure>
+        </div>
+
+        <h3 id="mechanisms">Топ-3 механізми для MVP</h3>
+        <div class="cards">
+          <div class="card flag">
+            <h4><span class="num">1</span>Одиниця зберігання — те, що потрібно людині, а не контейнер</h4>
+            <p>Readwise: книга → окремі хайлайти; Spotify: альбом → окремі треки. Обидва 5/5 за цим критерієм.</p>
+            <p class="why"><strong>Обґрунтування:</strong> це рівно наш розділ 7, і два зрілих продукти доводять, що модель масштабується на десятки тисяч одиниць — тоді як жоден конкурент із кроку 03 цього не робить.</p>
+            <p class="from">Джерела: readwise.io · опис Spotify в App Store, фетч 2026-12-04</p>
+          </div>
+          <div class="card flag">
+            <h4><span class="num">2</span>Згортання однорідного у стос замість потоку рівноправних карток</h4>
+            <p>Google Photos: «automatically organizing duplicates and similar photos into photo stacks».</p>
+            <p class="why"><strong>Обґрунтування:</strong> прямо знімає ризик, що розбір одного посту заллє стрічку й зламає саме той «порядок», яким ми торгуємо. Елементи лишаються окремо адресованими, але в стрічці займають одне місце.</p>
+            <p class="from">Джерело: опис Google Photos в App Store, фетч 2026-12-04</p>
+          </div>
+          <div class="card flag">
+            <h4><span class="num">3</span>Повернення одним природномовним запитом</h4>
+            <p>Google Photos: «Alice and me laughing», «Kayaking on a lake surrounded by mountains»; Readwise: «Give me everything I've highlighted about…». Обидва 5/5.</p>
+            <p class="why"><strong>Обґрунтування:</strong> у брифі це вже є (розділ 10, AI-пошук за наміром), але еталони відповідають <strong>конкретним елементом</strong>, а не контейнером — тобто без механізму 1 цей механізм не працює.</p>
+            <p class="from">Джерела: опис Google Photos в App Store · readwise.io</p>
+          </div>
+        </div>
+
+        <h3>Один механізм, що не спрацює</h3>
+        <div class="card negative">
+          <h4>Алгоритмічні автодобірки на кшталт Spotify Daily Mix / Discover Weekly</h4>
+          <p>Spotify будує їх на колаборативній фільтрації: мільйони чужих бібліотек дають сигнал «хто слухав це — слухав і те». У нас такого сигналу структурно немає — бібліотека приватна, односібна, на старті в ній десятки, а не десятки тисяч елементів.</p>
+          <p>Додатково: бриф свідомо відклав проактивне повернення на після MVP (<code>CLAUDE.md</code> розділ 3).</p>
+          <p class="from">Джерело: research/notes/05-benchmark.md</p>
+        </div>
+      </section>
+
+      <section id="patterns">
+        <h2>3. Патерни</h2>
+
+        <h3>Ключова задача одним реченням</h3>
+        <div class="callout">
+          <p>Користувач ділиться постом однією дією — і одразу знає, що той автоматично потрапив у правильну категорію бібліотеки, без ручного сортування.</p>
+          <p class="from" style="margin-top:8px;font-size:12px;color:var(--muted)">Джерело: CLAUDE.md розділи 1 і 5</p>
+        </div>
+
+        <h3>Обраний патерн</h3>
+        <p>П'ять принципово різних патернів захоплення розведені за двома осями — джерело контенту (ОС / платформа / DOM сторінки / повідомлення / екран) і момент спрацювання (у мить знахідки / ретроактивно пачкою / безперервно):</p>
+
+        <div class="table-wrap">
+          <table style="min-width:620px">
+            <thead>
+              <tr>
+                <th>Патерн</th>
+                <th>Джерело контенту</th>
+                <th>Коли спрацьовує</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="axis" style="width:auto;min-width:0"><strong>1. Share-sheet</strong></td><td>payload від ОС</td><td>у момент знахідки</td></tr>
+              <tr><td class="axis" style="width:auto;min-width:0"><strong>2. Імпорт з акаунта</strong></td><td>платформа / її список збережень</td><td>ретроактивно, пачкою</td></tr>
+              <tr><td class="axis" style="width:auto;min-width:0"><strong>3. Розширення браузера</strong></td><td>DOM сторінки</td><td>у момент знахідки</td></tr>
+              <tr><td class="axis" style="width:auto;min-width:0"><strong>4. Бот або пошта</strong></td><td>тіло повідомлення</td><td>у момент знахідки</td></tr>
+              <tr><td class="axis" style="width:auto;min-width:0"><strong>5. Пасивне спостереження</strong></td><td>екран / фотоплівка</td><td>постфактум, безперервно</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note">Ревізія 2026-12-04: «буфер обміну» прибрано — це послаблений варіант share-sheet, а не принципово інший підхід. Натомість доданий ретроактивний імпорт, який реально постачає Siloe і якого в першій версії бракувало.</p>
+
+        <p>Найкраще лягає <strong>патерн 1 — системний share-sheet</strong>:</p>
+        <ol>
+          <li><strong>Це визначальна механіка продукту, а не вибір із рівних.</strong> <code>CLAUDE.md</code> розділи 1 і 5 описують OneShare буквально через системний «Поділитися»; усі п'ять ХАРД-конкурентів будують захоплення саме на ньому.</li>
+          <li><strong>Єдиний виконує задачу за одну дію без зміни контексту.</strong> Користувач лишається всередині Instagram чи TikTok. Бот вимагає перемикання, імпорт не працює «в моменті», розширення недоступне в нативному застосунку.</li>
+          <li><strong>Дає найбагатший payload там, де він критичний</strong> — текст підпису, посилання і прев'ю — єдине вхідне джерело для AI-категоризації (розділ 6) і розбору мультипостів (розділ 7).</li>
+        </ol>
+
+        <div class="callout plain">
+          <p><strong>Другий за умови — ретроактивний імпорт</strong>, у формі разового завантаження файлу експорту даних (див. висновок 4-б).</p>
+          <p><strong>Не підходить як основний канал — розширення браузера:</strong> головні джерела з брифу це нативні застосунки без DOM; Kepp постачає Chrome-розширення, але саме як доповнення поруч із share-sheet, тож роль у нього може бути тільки другорядна.</p>
+          <p class="from" style="margin-top:8px;font-size:12px;color:var(--muted)">Джерело: research/notes/06-patterns.md</p>
+        </div>
+      </section>
+
+      <section id="conclusions">
+        <h2>4. Висновки</h2>
+        <p>Для кожної прогалини — гіпотеза і розділ вище, з якого вона випливає.</p>
+
+        <div class="cards">
+          <div class="card flag">
+            <h4>1. Розбір посту на окремі картки не робить ніхто</h4>
+            <p>Жоден із <strong>понад 10 перевірених продуктів</strong> — ХАРД-п'ятірка (Kepp, The Saved, Sorti, SavedIt, TapFold) плюс MarkIt, Sprink, ARCHV, Siloe, Keepi, Pell, Ordo — не описує розбір посту з кількома ресурсами на окремі картки. Прицільно перевірено по лендингах Kepp і TapFold; у Kepp це видно буквально на промо-скріні.</p>
+            <p class="why"><strong>Гіпотеза:</strong> це захищувана точка диференціації, але перевірити треба руками — встановити Kepp і The Saved і спробувати зберегти пост-перелік: лендинг може не описувати фічу, яка в продукті є.</p>
+            <p class="from">Випливає з: <strong>КОНКУРЕНТИ</strong></p>
+          </div>
+
+          <div class="card flag">
+            <h4>2. Проєкти з AI-підбором збережень теж не робить ніхто</h4>
+            <p>Найближче — спільні board'и The Saved, але без автопідбору: користувач наповнює board сам.</p>
+            <p class="why"><strong>Гіпотеза:</strong> це друга точка диференціації, і дешевша в перевірці — не залежить від технічного ризику з підписом, бо працює на вже наявній бібліотеці.</p>
+            <p class="from">Випливає з: <strong>КОНКУРЕНТИ</strong></p>
+          </div>
+
+          <div class="card">
+            <h4>3. Видимого процесу обробки не показує ніхто</h4>
+            <p>Конкуренти або мовчать, або обіцяють швидкість словами; з бенчмарків активний стан показує лише Shazam («Listening…»).</p>
+            <p class="why"><strong>Гіпотеза:</strong> видимий проміжний стан («розбираю пост…») підвищить сприйняту швидкість і довіру незалежно від фактичної затримки AI-обробки.</p>
+            <p class="from">Випливає з: <strong>БЕНЧМАРК</strong></p>
+          </div>
+
+          <div class="card">
+            <h4>4. Порядок при масштабі тримається на двох окремих механізмах, не на автокатегоризації</h4>
+            <p>Попередня версія фіксувала, що масштаб ніде не підтверджено числами — після заміни бенчмарків це вже не так: Readwise (11 328 хайлайтів за 15 років), Spotify (каталог 100+ млн), Google Photos (десятки тисяч фото).</p>
+            <p class="why"><strong>Гіпотеза:</strong> потрібні саме два механізми — атомарна одиниця зберігання плюс згортання однорідного у стос. Обидва варто закладати в MVP одразу: вбудувати пізніше означає переробляти бібліотеки всіх користувачів.</p>
+            <p class="from">Випливає з: <strong>БЕНЧМАРК</strong></p>
+          </div>
+
+          <div class="card flag">
+            <h4>4-б. Холодний старт: бібліотека порожня в перший день</h4>
+            <p>Core loop працює тільки вперед, а сотні збережень у закладках Instagram і «Saved» TikTok лишаються там назавжди — хоча саме їх розділ 2 брифу називає проблемою.</p>
+            <p>Перевірка зняла суперечність: офіційного API до збережених справді немає (Instagram Basic Display вимкнено 04.12.2024 і доступу до збережених не давав; у TikTok Display API Favorites немає), а Siloe робить імпорт через авторизовану сесію на пристрої — сіра зона, з ризиком бану, перекладеним на користувача їхніми ж умовами. <strong>Цим шляхом не йдемо.</strong></p>
+            <p class="why"><strong>Гіпотеза:</strong> легальний шлях — разовий імпорт із офіційного архіву експорту, який Instagram і TikTok віддають самі. Закриває холодний старт без ToS-ризиків; ціна — тертя (архів готується до доби) і відсутність автосинку. Внесення в MVP — відкрите рішення (<code>CLAUDE.md</code> розділ 15).</p>
+            <p class="from">Випливає з: <strong>ПАТЕРНИ</strong></p>
+          </div>
+
+          <div class="card">
+            <h4>5. Рішення «українська-first» спирається на відсутність конкурентів, а не на підтверджений попит</h4>
+            <p>Жоден ХАРД-конкурент української не має; Kepp при цьому локалізувався в російську. <strong>Дані не підтверджені:</strong> чи українська аудиторія взагалі шукає рішення цього типу і якою мовою.</p>
+            <p class="why"><strong>Гіпотеза:</strong> відсутність конкурентів в українській локалізації може означати і вільне поле, і відсутність попиту — варто перевірити попит окремо, а не вважати мовну стратегію підтвердженою конкурентним полем.</p>
+            <p class="from">Випливає з: <strong>КОНКУРЕНТИ</strong></p>
+          </div>
+
+          <div class="card">
+            <h4>6. Ціновий якір поставлений низько</h4>
+            <p>Kepp Premium коштує $1.99/міс або $9.99/рік <em>(джерело: App Store, фетч 2026-12-04)</em>. Наша бізнес-модель свідомо не визначена (<code>CLAUDE.md</code> розділ 12).</p>
+            <p class="why"><strong>Гіпотеза:</strong> або ми живемо під цією стелею, або виправдовуємо вищу ціну фічами, яких у Kepp немає — розбором постів і проєктами. Другий шлях вимагає, щоб обидві фічі на релізі справді працювали, а не були обіцянкою.</p>
+            <p class="from">Випливає з: <strong>КОНКУРЕНТИ</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Повний текст із усіма цитатами й джерелами — <code>research/research.md</code>. Нотатки кроків — <code>research/notes/</code>. Бриф продукту — <code>CLAUDE.md</code>.
+      </footer>
     </div>
-
-    <section id="competitors">
-      <h2>Конкуренти</h2>
-      <p>П'ять конкурентів, по 1–2 з кожної групи: <strong>Kepp</strong> і <strong>The Saved</strong> (ХАРД), <strong>Pinterest</strong> і <strong>Dinnerish</strong> (СОФТ), <strong>Readwise</strong> (АСПІРАЦІЙНІ).</p>
-
-      <p class="muted">Матрицю перезібрано після ревізії ХАРД-групи від 2026-12-04: додано <strong>Kepp</strong> — найближчий до брифу конкурент, — прибрано Sorti (лишається в ХАРД-групі кроку 03). Доступ без логіну: застосунки Kepp, The Saved, Dinnerish, Readwise і веб-кабінет app.kepp.io — <strong>доступ обмежений</strong>; Pinterest єдиний показує живий контент без акаунту, хоч і під логін-стіною.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Вісь (під наш продукт)</th>
-              <th>Kepp</th>
-              <th>The Saved</th>
-              <th>Pinterest</th>
-              <th>Dinnerish</th>
-              <th>Readwise</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Перший екран без логіну</strong></td>
-              <td>"Your Saves, Organized" + картки з логотипами джерел — механіку видно одразу<span class="src">kepp-site.png</span></td>
-              <td>Артистичний лендинг зі скульптурою, механіки немає взагалі<span class="src">thesaved-site.png</span></td>
-              <td>Українською "Створіть життя своєї мрії" — фокус на емоції<span class="src">pinterest-home.png</span></td>
-              <td>Реальний екран: "Collections / All recipes"<span class="src">dinnerish-appstore.png</span></td>
-              <td>"Get the most out of what you read" + Library<span class="src">readwise-home.png</span></td>
-            </tr>
-            <tr>
-              <td><strong>Ключова задача з брифу</strong> (поділитися → сам у правильній категорії)</td>
-              <td>Трьома кроками: Tap Share → Choose Kepp → Saved. "Groups your saves into collections on its own"<span class="src">kepp.io, фетч 2026-12-04</span></td>
-              <td>Share → auto categorized, tagged, summarized<span class="src">thesaved.app, фетч 2026-12-02</span></td>
-              <td><strong>Не проходить</strong> — системного "Поділитися" як флоу немає<span class="src">pinterest-home.png</span></td>
-              <td>Tap Share → бібліотека зі списком інгредієнтів, але тільки рецепти<span class="src">App Store, фетч 2026-12-02</span></td>
-              <td><strong>Задача інша</strong> — імпорт вже зроблених нотаток<span class="src">readwise.io</span></td>
-            </tr>
-            <tr>
-              <td><strong>«Швидкість збереження і порядок у бібліотеці»</strong> (CLAUDE.md:27)</td>
-              <td><strong>Обидва явно.</strong> "One tap from the share sheet"; "Skip the sorting."<span class="src">App Store · kepp-appstore.png</span></td>
-              <td>Порядок словами, швидкості немає<span class="src">thesaved.app</span></td>
-              <td>Не видно взагалі<span class="src">pinterest-home.png</span></td>
-              <td>Обидва, швидкість у діях: "in two taps"<span class="src">App Store</span></td>
-              <td>Порядок як ритуал, не миттєвість<span class="src">readwise.io</span></td>
-            </tr>
-            <tr>
-              <td><strong>Як задача завершується</strong></td>
-              <td>Картка + пошук природною мовою. Пост "40 Easy Pasta Recipes!" — <strong>одна картка</strong>, не 40<span class="src">kepp-appstore.png</span></td>
-              <td>Структуроване самарі + Smart Shelf (збережений пошук)<span class="src">thesaved.app · відгук Tillybean6715</span></td>
-              <td><strong>Обривається</strong> логін-стіною<span class="src">pinterest-search.png</span></td>
-              <td>Доведено до дії: автосписок покупок<span class="src">App Store</span></td>
-              <td><strong>Навмисно відкладено</strong> (spaced repetition)<span class="src">readwise.io</span></td>
-            </tr>
-            <tr>
-              <td><strong>Мова інтерфейсу</strong></td>
-              <td><strong>EN + російська</strong>, української немає<span class="src">App Store, фетч 2026-12-04</span></td>
-              <td>EN<span class="src">App Store</span></td>
-              <td>Повна українська автоматично<span class="src">pinterest-home.png</span></td>
-              <td><strong>UK</strong> — єдина мова<span class="src">App Store</span></td>
-              <td>EN<span class="src">readwise.io</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="gallery">
-        <figure><a href="screens/kepp-site.png"><img src="screens/kepp-site.png" alt="Kepp — сайт"></a><figcaption>Kepp — сайт</figcaption></figure>
-        <figure><a href="screens/kepp-appstore.png"><img src="screens/kepp-appstore.png" alt="Kepp — App Store"></a><figcaption>Kepp — «40 рецептів» однією карткою</figcaption></figure>
-        <figure><a href="screens/thesaved-site.png"><img src="screens/thesaved-site.png" alt="The Saved — сайт"></a><figcaption>The Saved — сайт</figcaption></figure>
-        <figure><a href="screens/pinterest-search.png"><img src="screens/pinterest-search.png" alt="Pinterest — логін-стіна"></a><figcaption>Pinterest — логін-стіна</figcaption></figure>
-        <figure><a href="screens/dinnerish-appstore.png"><img src="screens/dinnerish-appstore.png" alt="Dinnerish — App Store"></a><figcaption>Dinnerish — App Store</figcaption></figure>
-        <figure><a href="screens/readwise-home.png"><img src="screens/readwise-home.png" alt="Readwise — сайт"></a><figcaption>Readwise — сайт</figcaption></figure>
-      </div>
-
-      <h3>Три спільні патерни ринку</h3>
-      <ol>
-        <li><strong>Автокатегоризація без ручного тегування — вхідний квиток, не перевага.</strong> Kepp: "No folders, no setup"; The Saved: "automatically categorized, tagged, and summarized". Те, що в брифі записано як ключова фіча, ринок уже вважає базою.</li>
-        <li><strong>Продукт показують, але не дають помацати</strong> — у чотирьох із п'яти жоден реальний екран не відкривається без акаунту.</li>
-        <li><strong>Швидкість рахують у діях, а не в секундах</strong> — Kepp "One tap from the share sheet", Dinnerish "in two taps". Секунди не називає ніхто, але лідери лічать кроки.</li>
-      </ol>
-
-      <h3>Три відмінності</h3>
-      <ol>
-        <li><strong>Мова розводить гравців по різних ринках</strong> — Kepp локалізувався в російську, не українську; Dinnerish — тільки українська; Pinterest має повну українську. Жоден ХАРД української не має.</li>
-        <li><strong>Завершення задачі влаштоване принципово по-різному</strong> — картка + пошук (Kepp, The Saved) vs доведення до дії (Dinnerish) vs навмисно відкладене повернення (Readwise) vs обрив логін-стіною (Pinterest).</li>
-        <li><strong>Одиниця збереження всюди одна — цілий пост.</strong> Промо-скрін Kepp із «40 Easy Pasta Recipes!» як однією карткою показує це буквально. Наш розбір на окремі картки — єдине місце, де одиниця збереження відрізняється від усього ринку.</li>
-      </ol>
-    </section>
-
-    <section id="benchmark">
-      <h2>Бенчмарк</h2>
-      <p>Вісь із матриці — дослівна фраза аудиторії з брифу: <strong>«швидкість збереження і порядок у бібліотеці»</strong> (CLAUDE.md:27). Після появи Kepp діагноз уточнено: <strong>половина осі вже закрита ринком</strong> — Kepp пише "One tap from the share sheet", Dinnerish "in two taps". Слабка саме <strong>друга половина, «порядок»</strong>: усі зберігають пост цілком, тож порядок наводиться на рівні контейнера, а не того, що людині потрібно.</p>
-
-      <p class="muted"><strong>Чого не бачить людина:</strong> що станеться з бібліотекою на сотнях збережень і чи поверне їй застосунок потрібний рецепт, а не пост, усередині якого той рецепт десь лежить.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Критерій</th>
-              <th>Readwise</th>
-              <th>Spotify</th>
-              <th>Google Photos</th>
-              <th>1Password</th>
-              <th>Shazam</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1. Видимий процес під час дії</td>
-              <td><span class="score">2</span>імпорт фоновий</td>
-              <td><span class="score">2</span>не застосовно</td>
-              <td><span class="score">3</span>індикатор бекапу не в центрі</td>
-              <td><span class="score">5</span>підказка з готовим паролем</td>
-              <td><span class="score">5</span>"Listening…" анімація</td>
-            </tr>
-            <tr>
-              <td>2. Швидкість, лічена в діях</td>
-              <td><span class="score">2</span>не заявлена</td>
-              <td><span class="score">2</span>не заявлена</td>
-              <td><span class="score">2</span>не заявлена</td>
-              <td><span class="score">4</span>"with a tap"</td>
-              <td><span class="score">3</span>"in seconds", без лічильника</td>
-            </tr>
-            <tr>
-              <td>3. Миттєве підтвердження на тому ж екрані</td>
-              <td><span class="score">3</span></td>
-              <td><span class="score">4</span></td>
-              <td><span class="score">5</span>фото одразу в стрічці</td>
-              <td><span class="score">5</span></td>
-              <td><span class="score">5</span></td>
-            </tr>
-            <tr>
-              <td>4. Структура виникає без дій користувача</td>
-              <td><span class="score">4</span>по книгах і джерелах</td>
-              <td><span class="score">5</span>Liked Songs, Daily Mix</td>
-              <td><span class="score">5</span>auto folders + stacks</td>
-              <td><span class="score">5</span>готові категорії</td>
-              <td><span class="score">5</span>Today / Last Week</td>
-            </tr>
-            <tr>
-              <td>5. Дані в прев'ю без відкриття</td>
-              <td><span class="score">4</span></td>
-              <td><span class="score">5</span></td>
-              <td><span class="score">5</span></td>
-              <td><span class="score">5</span></td>
-              <td><span class="score">5</span></td>
-            </tr>
-            <tr>
-              <td><strong>6. Одиниця = потрібне, не контейнер</strong></td>
-              <td><span class="score">5</span>книга → хайлайти</td>
-              <td><span class="score">5</span>альбом → треки</td>
-              <td><span class="score">5</span>альбом → фото</td>
-              <td><span class="score">5</span>запис атомарний</td>
-              <td><span class="score">5</span>пісня атомарна</td>
-            </tr>
-            <tr>
-              <td>7. Порядок тримається при масштабі</td>
-              <td><span class="score">5</span>11 328 хайлайтів за 15 років</td>
-              <td><span class="score">5</span>каталог 100+ млн</td>
-              <td><span class="score">5</span>десятки тисяч фото</td>
-              <td><span class="score">5</span>сотні записів</td>
-              <td><span class="score">4</span>числом не підтверджено</td>
-            </tr>
-            <tr>
-              <td>8. Повернення природномовним запитом</td>
-              <td><span class="score">5</span>Ghostreader, MCP</td>
-              <td><span class="score">4</span>не описовий</td>
-              <td><span class="score">5</span>"Alice and me laughing"</td>
-              <td><span class="score">4</span>за назвою, не наміром</td>
-              <td><span class="score">3</span>історія, не запит</td>
-            </tr>
-            <tr>
-              <td><strong>Разом</strong></td>
-              <td><strong>30 / 40</strong></td>
-              <td><strong>32 / 40</strong></td>
-              <td><strong>35 / 40</strong></td>
-              <td><strong>38 / 40</strong></td>
-              <td><strong>35 / 40</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="muted">Найсильніші саме на нашій слабкій половині (критерії 6–8): <strong>Google Photos</strong> і <strong>Readwise</strong> — обидва 15/15.</p>
-
-      <div class="gallery">
-        <figure><a href="screens/readwise-home.png"><img src="screens/readwise-home.png" alt="Readwise"></a><figcaption>Readwise</figcaption></figure>
-        <figure><a href="screens/spotify-appstore.png"><img src="screens/spotify-appstore.png" alt="Spotify"></a><figcaption>Spotify</figcaption></figure>
-        <figure><a href="screens/googlephotos-appstore.png"><img src="screens/googlephotos-appstore.png" alt="Google Photos"></a><figcaption>Google Photos — лише метадані</figcaption></figure>
-        <figure><a href="screens/1password-appstore.png"><img src="screens/1password-appstore.png" alt="1Password"></a><figcaption>1Password</figcaption></figure>
-        <figure><a href="screens/shazam-appstore.png"><img src="screens/shazam-appstore.png" alt="Shazam"></a><figcaption>Shazam</figcaption></figure>
-      </div>
-
-      <h3>Топ-3 механізми для MVP</h3>
-      <ol>
-        <li><strong>Одиниця зберігання — те, що потрібно людині, а не контейнер</strong> (Readwise: книга → хайлайти; Spotify: альбом → треки, обидва 5/5). Це рівно наш розділ 7, і два зрілих продукти доводять, що модель масштабується на десятки тисяч одиниць — тоді як жоден конкурент цього не робить.</li>
-        <li><strong>Згортання однорідного у стос замість потоку рівноправних карток</strong> (Google Photos: "automatically organizing duplicates and similar photos into photo stacks"). Знімає ризик, що 40 карток з одного посту заллють стрічку: елементи лишаються адресованими, але в стрічці займають одне місце.</li>
-        <li><strong>Повернення одним природномовним запитом</strong> (Google Photos, Readwise — обидва 5/5). У брифі це вже є, але еталони відповідають <strong>конкретним елементом</strong>, а не контейнером — без механізму 1 цей механізм не працює.</li>
-      </ol>
-
-      <h3>Один механізм, що не спрацює</h3>
-      <p><strong>Алгоритмічні автодобірки на кшталт Spotify Daily Mix.</strong> Spotify будує їх на колаборативній фільтрації по мільйонах чужих бібліотек — у нас такого сигналу структурно немає: бібліотека приватна, односібна, на старті в ній десятки елементів. Плюс бриф свідомо відклав проактивне повернення на після MVP.</p>
-    </section>
-
-    <section id="patterns">
-      <h2>Патерни</h2>
-      <p class="muted">Ключова задача одним реченням: користувач ділиться постом однією дією — і одразу знає, що він автоматично потрапив у правильну категорію бібліотеки, без ручного сортування.</p>
-
-      <p>П'ять принципово різних патернів: <strong>share-sheet</strong>, <strong>ретроактивний імпорт із підключеного акаунта</strong>, <strong>розширення браузера</strong>, <strong>переслати в бот/пошту</strong>, <strong>пасивне спостереження</strong> — розведені за джерелом контенту (ОС / платформа / DOM / повідомлення / екран) і моментом спрацювання (у мить знахідки / ретроактивно пачкою / безперервно).</p>
-
-      <p class="muted">Ревізія 2026-12-04: «буфер обміну» прибрано — це послаблений варіант share-sheet, а не принципово інший підхід. Натомість доданий ретроактивний імпорт, який реально постачає Siloe і якого в попередній версії бракувало.</p>
-
-      <p>Найкраще лягає <strong>патерн 1 — системний share-sheet</strong>:</p>
-
-      <ol>
-        <li>Це визначальна механіка продукту в брифі — не вибір, а наявне рішення; усі п'ять ХАРД-конкурентів будують захоплення саме на ньому.</li>
-        <li>Єдиний виконує задачу за одну дію без зміни контексту.</li>
-        <li>Дає найбагатший payload (текст підпису, посилання, прев'ю) там, де він критичний для AI-категоризації і розбору мультипостів.</li>
-      </ol>
-
-      <p class="muted"><strong>Другий за умови — патерн 2, ретроактивний імпорт:</strong> якщо вдасться отримати доступ до чужих списків збережень. Він єдиний розв'язує холодний старт — повертає борг, який уже лежить у закладках Instagram і «Saved» TikTok. <strong>Не підходить як основний канал — патерн 3, розширення браузера:</strong> головні джерела це нативні застосунки без DOM; Kepp постачає Chrome-розширення, але саме як доповнення поруч із share-sheet.</p>
-    </section>
-
-    <section id="conclusions">
-      <h2>Висновки</h2>
-
-      <div class="finding">
-        <div class="label">Прогалина 1 · з розділу Конкуренти</div>
-        <p>Жоден із <strong>понад 10 перевірених продуктів</strong> (ХАРД-п'ятірка після ревізії 2026-12-04 — Kepp, The Saved, Sorti, SavedIt, TapFold — плюс MarkIt, Sprink, ARCHV, Siloe, Keepi, Pell, Ordo) не описує публічно розбір одного посту на кілька карток.</p>
-        <p class="from"><strong>Гіпотеза:</strong> це реальна, захищувана точка диференціації — але варто перевірити руками (встановити Kepp і The Saved, спробувати карусель із переліком): лендинг може не описувати фічу, яка в продукті є.</p>
-      </div>
-
-      <div class="finding">
-        <div class="label">Прогалина 1-б · з розділу Конкуренти</div>
-        <p>Проєкти з AI-підбором релевантних збережень не реалізовані ніким із перевірених. Найближче — спільні board'и The Saved, але без автопідбору: користувач наповнює board сам.</p>
-        <p class="from"><strong>Гіпотеза:</strong> проєкти — друга точка диференціації поряд із розбором мультипостів, і дешевша в перевірці: не залежить від технічного ризику з підписом, бо працює на вже наявній бібліотеці.</p>
-      </div>
-
-      <div class="finding">
-        <div class="label">Прогалина 2 · з розділу Бенчмарк</div>
-        <p>Жоден конкурент не показує видимого процесу обробки під час збереження.</p>
-        <p class="from"><strong>Гіпотеза:</strong> видимий проміжний стан ("розбираю пост…") підвищить сприйняту швидкість і довіру незалежно від фактичної затримки AI-обробки.</p>
-      </div>
-
-      <div class="finding">
-        <div class="label">Прогалина 3 · з розділу Патерни</div>
-        <p>Обраний патерн (share-sheet) структурно залежить від того, чи платформи взагалі передають текст підпису — технічно не перевірено.</p>
-        <p class="from"><strong>Гіпотеза:</strong> якщо підпис недоступний, автокатегоризація й розбір мультипостів втрачають вхідні дані одразу — потрібна технічна перевірка до початку розробки.</p>
-      </div>
-
-      <div class="finding">
-        <div class="label">Прогалина 4 · з розділу Бенчмарк</div>
-        <p><strong>Закрито новим бенчмарком.</strong> Попередня версія фіксувала, що «порядок при масштабі» ніде не підтверджено числами. Після заміни бенчмарків це вже не так: Readwise (11 328 хайлайтів за 15 років), Spotify (каталог 100+ млн), Google Photos (десятки тисяч фото).</p>
-        <p class="from"><strong>Гіпотеза:</strong> порядок при масштабі тримається не на автокатегоризації, а на двох механізмах — атомарна одиниця зберігання плюс згортання однорідного у стос. Обидва треба закласти в MVP одразу: вбудувати їх пізніше означає переробляти модель даних.</p>
-      </div>
-
-      <div class="finding">
-        <div class="label">Прогалина 4-б · з розділу Патерни</div>
-        <p><strong>Перевірено 2026-12-04 — суперечність знято, обидві гіпотези правильні.</strong> Офіційного API до збережених справді немає (Instagram Basic Display вимкнено 04.12.2024, у TikTok Display API Favorites немає). Siloe робить імпорт через авторизовану сесію на пристрої — сіра зона: дані живуть на телефоні, синхронізація двостороння, ризик бану перекладено на користувача. Цим шляхом не йдемо.</p>
-        <p class="from"><strong>Знайдено легальну альтернативу, якої бриф не враховував:</strong> Instagram і TikTok офіційно віддають архів експорту зі збереженим — користувач вивантажує ZIP, ми парсимо. Разово, без ToS-ризиків; ціна — тертя (архів готується до доби) і відсутність автосинку. Внесення в MVP — відкрите рішення.</p>
-      </div>
-
-      <div class="finding">
-        <div class="label">Прогалина 5 · з розділу Конкуренти</div>
-        <p>Рішення "мова інтерфейсу — українською-first" ґрунтується на відсутності локалізованих конкурентів, а не на підтвердженому попиті.</p>
-        <p class="from"><strong>Гіпотеза:</strong> відсутність конкурентів може означати і вільне поле, і відсутність попиту — варто окремо перевірити попит, перш ніж вважати мовну стратегію остаточно підтвердженою.</p>
-      </div>
-    </section>
-
-    <section id="hard-links">
-      <h2>Прямі ХАРД-конкуренти — посилання</h2>
-      <p class="muted">Перші п'ять — із кроку 03. Решта — додатково знайдені пошуком (2026-12-04), лише для цієї таблиці, без включення в основне порівняння й матрицю вище. Де лендингу чи Google Play не знайдено — написано "—", не вигадано.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Назва</th>
-              <th>Лендинг</th>
-              <th>App Store</th>
-              <th>Google Play</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>The Saved</td>
-              <td><a href="https://thesaved.app" target="_blank" rel="noopener">thesaved.app</a></td>
-              <td><a href="https://apps.apple.com/us/app/save-social-media-the-saved/id6769802849" target="_blank" rel="noopener">App Store</a></td>
-              <td>— <span class="src">дані не підтверджені</span></td>
-            </tr>
-            <tr>
-              <td>SavedIt</td>
-              <td>— <span class="src">окремого лендингу не знайдено</span></td>
-              <td><a href="https://apps.apple.com/us/app/savedit-save-social-posts/id6751158097" target="_blank" rel="noopener">App Store</a></td>
-              <td><a href="https://play.google.com/store/apps/details?id=com.tanmaygupta.savedit&hl=en_US" target="_blank" rel="noopener">Google Play</a></td>
-            </tr>
-            <tr>
-              <td>Sorti</td>
-              <td><a href="https://letitsorti.com/" target="_blank" rel="noopener">letitsorti.com</a></td>
-              <td><a href="https://go.sortiapp.com/d/website?store=ios&src=save_social_media" target="_blank" rel="noopener">App Store</a></td>
-              <td><a href="https://go.sortiapp.com/d/website?store=android&src=save_social_media" target="_blank" rel="noopener">Google Play</a></td>
-            </tr>
-            <tr>
-              <td>MarkIt</td>
-              <td><a href="https://mark-it.co/" target="_blank" rel="noopener">mark-it.co</a></td>
-              <td><a href="https://apps.apple.com/app/id6791785501" target="_blank" rel="noopener">App Store</a></td>
-              <td><a href="https://play.google.com/store/apps/details?id=co.mark.app" target="_blank" rel="noopener">Google Play</a></td>
-            </tr>
-            <tr>
-              <td>Sprink</td>
-              <td><a href="https://www.sprink.app/" target="_blank" rel="noopener">sprink.app</a></td>
-              <td><a href="https://apps.apple.com/us/app/sprink-save-everything/id6747450302" target="_blank" rel="noopener">App Store</a></td>
-              <td>— <span class="src">лише iOS, за даними кроку 03</span></td>
-            </tr>
-            <tr>
-              <td>TapFold</td>
-              <td><a href="https://tapfold.com/" target="_blank" rel="noopener">tapfold.com</a></td>
-              <td><a href="https://apps.apple.com/app/tapfold/id6784698559" target="_blank" rel="noopener">App Store</a></td>
-              <td>— <span class="src">лише iOS, Android у вейтлисті</span></td>
-            </tr>
-            <tr>
-              <td>Siloe</td>
-              <td><a href="https://siloe.app/" target="_blank" rel="noopener">siloe.app</a></td>
-              <td><a href="https://apps.apple.com/app/siloe/id6761395804" target="_blank" rel="noopener">App Store</a></td>
-              <td><a href="https://play.google.com/store/apps/details?id=com.madebyelio.siloe" target="_blank" rel="noopener">Google Play</a></td>
-            </tr>
-            <tr>
-              <td>ARCHV</td>
-              <td><a href="https://getarchv.app/" target="_blank" rel="noopener">getarchv.app</a></td>
-              <td><a href="https://apps.apple.com/us/app/archv/id6760729121" target="_blank" rel="noopener">App Store</a></td>
-              <td>— <span class="src">лише iOS, даних про Android не знайдено</span></td>
-            </tr>
-            <tr>
-              <td>Keepi</td>
-              <td><a href="https://keepiai.com/" target="_blank" rel="noopener">keepiai.com</a></td>
-              <td>— <span class="src">бот у WhatsApp, без застосунку в сторі</span></td>
-              <td>— <span class="src">бот у WhatsApp, без застосунку в сторі</span></td>
-            </tr>
-            <tr>
-              <td>Pell</td>
-              <td><a href="https://www.pellbot.com/" target="_blank" rel="noopener">pellbot.com</a></td>
-              <td>— <span class="src">бот у WhatsApp/Instagram, без застосунку в сторі</span></td>
-              <td>— <span class="src">бот у WhatsApp/Instagram, без застосунку в сторі</span></td>
-            </tr>
-            <tr>
-              <td>Kepp</td>
-              <td><a href="https://kepp.io" target="_blank" rel="noopener">kepp.io</a> · <a href="https://app.kepp.io" target="_blank" rel="noopener">веб</a></td>
-              <td><a href="https://apps.apple.com/app/kepp-save-organize/id6761705531" target="_blank" rel="noopener">App Store</a></td>
-              <td><a href="https://play.google.com/store/apps/details?id=com.kepp.app" target="_blank" rel="noopener">Google Play</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="muted">Коротко про нові: <strong>TapFold</strong> — транскрибує відео й тегує за темою, а не лише за підписом (iOS, безкоштовний). <strong>Siloe</strong> — радше імпортує вже наявні збереження з підключених акаунтів, ніж ловить через "Поділитися". <strong>ARCHV</strong> — повністю офлайн, без акаунту й хмари. <strong>Keepi</strong> і <strong>Pell</strong> — не share-sheet, а "переслати в бот" (патерн 4 з розділу Патерни вище): пересилаєш контент у WhatsApp/Instagram-бот, а не ділишся напряму із застосунком. <strong>Kepp</strong> — один з найближчих збігів до нашого брифу: "Поділитися" з будь-якого застосунку, AI автокатегоризує в колекції (Рецепти, Фільми й серіали, Дизайн, Фітнес) без ручних папок, і iOS, і Android, плюс веб і розширення Chrome.</p>
-    </section>
-
-    <footer>
-      Повний текст із усіма цитатами й джерелами — <code>research/research.md</code>. Бриф продукту — <code>CLAUDE.md</code>.
-    </footer>
   </div>
+
+  <script>
+    // підсвічування активного розділу в лівій навігації
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+      var targets = links
+        .map(function (a) {
+          var el = document.querySelector(a.getAttribute('href'));
+          return el ? { link: a, el: el } : null;
+        })
+        .filter(Boolean);
+      if (!targets.length) return;
+
+      function sync() {
+        var top = window.scrollY + 90;
+        var current = targets[0];
+        targets.forEach(function (t) {
+          if (t.el.offsetTop <= top) current = t;
+        });
+        links.forEach(function (a) { a.classList.remove('active'); });
+        current.link.classList.add('active');
+      }
+      window.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    })();
+  </script>
 
   <script src="../_nav/tree.js"></script>
   <script src="../_nav/nav.js" data-root="../" data-page="research/research.html"></script>
