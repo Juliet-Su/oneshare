@@ -1,12 +1,15 @@
-/* Навігатор — нейтральний службовий інструмент, не частина продукту. */
+/* Навігатор — службовий інструмент репозиторію, не частина продукту. */
 
 :root {
-  --nav-width: 230px;
-  --nav-bg: #f4f4f4;
-  --nav-border: #dcdcdc;
-  --nav-text: #333333;
-  --nav-muted: #8a8a8a;
-  --nav-current-bg: #e2e2e2;
+  --nav-width: 260px;
+  --nav-width-collapsed: 68px;
+  --nav-bg: #ffffff;
+  --nav-border: #ededf0;
+  --nav-text: #1f232b;
+  --nav-text-soft: #4a5059;
+  --nav-muted: #9aa0a8;
+  --nav-hover: #f5f6f8;
+  --nav-rule: #e8e9ed;
 }
 
 .site-nav {
@@ -19,66 +22,146 @@
   box-sizing: border-box;
   background: var(--nav-bg);
   border-right: 1px solid var(--nav-border);
-  padding: 16px 14px;
-  font-family: -apple-system, Segoe UI, Arial, sans-serif;
-  font-size: 13px;
+  padding: 26px 16px 32px;
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
   line-height: 1.4;
   color: var(--nav-text);
   z-index: 1000;
 }
 
-.site-nav a {
-  color: var(--nav-text);
-  text-decoration: none;
-}
+.site-nav * { box-sizing: border-box; }
 
-.site-nav a:hover {
-  text-decoration: underline;
+/* ── шапка ─────────────────────────────── */
+.nav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 26px;
+  padding: 0 6px 0 10px;
 }
-
-.nav-home {
-  display: block;
+.nav-brand {
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
   font-weight: 600;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--nav-border);
+  color: var(--nav-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
 }
+.nav-brand:hover { color: var(--nav-text); }
+.nav-collapse {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 5px;
+  margin: 0;
+  line-height: 0;
+  border-radius: 6px;
+  color: #b4b9c0;
+  cursor: pointer;
+}
+.nav-collapse:hover { color: var(--nav-text); background: var(--nav-hover); }
 
-.nav-branches,
-.nav-pages,
-.nav-children {
+/* ── списки ────────────────────────────── */
+.nav-list, .nav-children {
   list-style: none;
   margin: 0;
   padding: 0;
 }
+.nav-item { margin-bottom: 1px; }
 
-.nav-branch {
-  margin-bottom: 12px;
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+  padding-right: 6px;
 }
+.nav-row:hover { background: var(--nav-hover); }
 
-.nav-branch-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--nav-muted);
-  margin-bottom: 4px;
+.nav-toggle {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+  border: 0;
+  background: none;
+  padding: 0;
+  line-height: 0;
+  border-radius: 5px;
+  color: #9aa0a8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
 }
+.nav-toggle:hover { color: var(--nav-text); }
+.nav-item.is-collapsed > .nav-row > .nav-toggle { transform: rotate(-90deg); }
+.nav-toggle-spacer { flex: none; width: 24px; }
 
-.nav-page {
-  padding: 1px 0;
+.nav-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 6px;
+  color: var(--nav-text);
+  text-decoration: none;
 }
+.nav-link:hover { text-decoration: none; }
+.nav-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.nav-page > a {
-  display: block;
-  padding: 2px 6px;
-  border-radius: 3px;
+.nav-icon { flex: none; width: 21px; height: 21px; color: var(--nav-text); }
+
+/* поточна сторінка */
+.nav-item.nav-current > .nav-row > .nav-link { font-weight: 700; }
+
+/* ── вкладені розділи ──────────────────── */
+.nav-children {
+  margin: 2px 0 10px 26px;
+  padding-left: 18px;
+  border-left: 1px solid var(--nav-rule);
 }
-
-.nav-current {
-  background: var(--nav-current-bg);
+.nav-children .nav-link {
+  padding: 8px 6px;
+  color: var(--nav-text-soft);
+  font-size: 14.5px;
+}
+.nav-children .nav-link.section-active {
+  color: var(--nav-text);
   font-weight: 600;
 }
+.nav-item.is-collapsed > .nav-children { display: none; }
 
-body.has-site-nav {
-  margin-left: var(--nav-width);
+/* ── зміщення сторінки ─────────────────── */
+body.has-site-nav { margin-left: var(--nav-width); }
+
+/* ── згорнутий стан ────────────────────── */
+.site-nav.is-rail { width: var(--nav-width-collapsed); padding-left: 12px; padding-right: 12px; }
+body.has-site-nav.nav-rail { margin-left: var(--nav-width-collapsed); }
+.site-nav.is-rail .nav-brand,
+.site-nav.is-rail .nav-label,
+.site-nav.is-rail .nav-toggle,
+.site-nav.is-rail .nav-toggle-spacer,
+.site-nav.is-rail .nav-children { display: none; }
+.site-nav.is-rail .nav-head { justify-content: center; padding: 0; }
+.site-nav.is-rail .nav-collapse { transform: rotate(180deg); }
+.site-nav.is-rail .nav-link { justify-content: center; padding: 11px 0; }
+
+@media (max-width: 760px) {
+  .site-nav { width: var(--nav-width-collapsed); padding-left: 12px; padding-right: 12px; }
+  body.has-site-nav { margin-left: var(--nav-width-collapsed); }
+  .site-nav .nav-brand,
+  .site-nav .nav-label,
+  .site-nav .nav-toggle,
+  .site-nav .nav-toggle-spacer,
+  .site-nav .nav-children,
+  .site-nav .nav-collapse { display: none; }
+  .site-nav .nav-head { justify-content: center; padding: 0; }
+  .site-nav .nav-link { justify-content: center; padding: 11px 0; }
 }
