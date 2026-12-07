@@ -29,11 +29,13 @@ window.NAV_TREE = [
             path: "research/research.html#benchmark",
             children: [
               { title: "Вимір", path: "research/research.html#dimension" },
+              { title: "Оцінка", path: "research/research.html#scores" },
               { title: "Три механізми", path: "research/research.html#mechanisms" }
             ]
           },
           { title: "3. Патерни", path: "research/research.html#patterns" },
-          { title: "4. Висновки", path: "research/research.html#conclusions" }
+          { title: "4. Висновки", path: "research/research.html#conclusions" },
+          { title: "Скріни", path: "research/research.html#screens" }
         ]
       }
     ]
