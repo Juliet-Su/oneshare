@@ -22,6 +22,7 @@
 - [research/notes/05-benchmark.md](./research/notes/05-benchmark.md) — бенчмарк найслабшого виміру ринку на 5 продуктах поза категорією
 - [research/notes/06-patterns.md](./research/notes/06-patterns.md) — 5 UX-патернів захоплення контенту й вибір для нашого контексту
 - [research/notes/people.md](./research/notes/people.md) — що ресерч дає про людей і чого про них не знаємо
+- [research/notes/07-decisions.md](./research/notes/07-decisions.md) — 8 проблем із фактів: що вирішується зараз, де вибито підставу
 - [personas.md](./personas.md) — 3 персони за поведінкою, зібрані з відгуків (реєстр персон)
 - [research/screens/](./research/screens/) — скріни публічних сторінок конкурентів і бенчмарків
 - [_nav/tree.js](./_nav/tree.js) — дерево сторінок навігатора
