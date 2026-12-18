@@ -27,5 +27,17 @@ window.NAV_TREE = [
       { title: "Висновки", path: "research/research.html#conclusions" },
       { title: "Скріни", path: "research/research.html#screens" }
     ]
+  },
+  {
+    title: "Персони",
+    path: "personas.html",
+    icon: "layers",
+    children: [
+      { title: "Картки персон", path: "personas.html#personas" },
+      { title: "Ієрархія jobs", path: "personas.html#jobs" },
+      { title: "JTBD-матриця", path: "personas.html#matrix" },
+      { title: "Ядро MVP", path: "personas.html#mvp" },
+      { title: "Невідоме", path: "personas.html#gaps" }
+    ]
   }
 ];

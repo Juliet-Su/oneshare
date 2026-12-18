@@ -25,7 +25,9 @@
 - [research/notes/07-decisions.md](./research/notes/07-decisions.md) — 8 проблем із фактів: що вирішується зараз, де вибито підставу
 - [research/notes/08-savedit-handson.md](./research/notes/08-savedit-handson.md) — польова перевірка SavedIt: закриває B6, дає референси
 - [personas.md](./personas.md) — 3 персони за поведінкою, зібрані з відгуків (реєстр персон)
-- [jtbd.md](./jtbd.md) — main job, related, emotional, social + гіпотези
+- [jtbd.md](./jtbd.md) — main job, related, emotional, social + гіпотези, JTBD-матриця і ядро MVP
+- [personas.html](./personas.html) — персони, ієрархія jobs і JTBD-матриця однією сторінкою
+- [research/notes/09-reviews-q2-q3.md](./research/notes/09-reviews-q2-q3.md) — перевірка за відгуками: проєктна робота (так) і попит на розбір посту (сигналу немає)
 - [research/notes/personas-review.md](./research/notes/personas-review.md) — аудит персон і JTBD: статуси тверджень, ризики, три питання
 - [research/screens/](./research/screens/) — скріни публічних сторінок конкурентів і бенчмарків
 - [_nav/tree.js](./_nav/tree.js) — дерево сторінок навігатора

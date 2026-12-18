@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Персони і JTBD: OneShare</title>
+<style>
+:root{--bg:#111317;--panel:#1a1d23;--card:#16191e;--line:#2a2e36;--text:#e3e6eb;--muted:#9aa1ad;--strong:#ffffff;--accent:#7fa8ff}
+/* Навігатор на цій сторінці — у темних кольорах. Селектор сильніший за :root у nav.css. */
+html:root{--nav-bg:#14161a;--nav-border:#262a31;--nav-text:#e3e6eb;--nav-text-soft:#a7adb8;--nav-muted:#7d8490;--nav-hover:#1e2128;--nav-rule:#2c3038}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 28px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 6px;color:var(--strong)}
+h2{font-size:1.5rem;margin:56px 0 14px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:16px;color:var(--strong)}
+h3{font-size:1.1rem;margin:28px 0 10px;scroll-margin-top:16px;color:var(--strong)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--strong)}
+p,li{max-width:78ch}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{color:var(--strong)}
+.lead{color:var(--muted);margin:0 0 22px}
+.note{color:var(--muted);font-size:.9rem;font-style:italic}
+code{background:var(--panel);padding:1px 6px;border-radius:4px;font-size:.9em}
+.src{display:block;margin-top:4px;color:var(--muted);font-size:.78rem;line-height:1.4}
+
+/* позначки */
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.76rem;font-weight:600;margin-right:4px;white-space:nowrap;vertical-align:1px}
+.chip.ok{background:#15351f;color:#86d9a0}
+.chip.mid{background:#3a3214;color:#ecd36f}
+.chip.bad{background:#3d1a21;color:#f39aa6}
+.chip.dim{background:#262a31;color:#b0b6c0}
+.chip.grp{background:#1b2944;color:#9bbcff;border:1px solid #2d4370}
+.q{display:inline-block;padding:0 7px;border-radius:6px;font-size:.8rem;font-weight:700;background:#3a3214;color:#ecd36f;border:1px dashed #8a7a2c;white-space:nowrap}
+.hyp{display:inline-block;padding:0 8px;border-radius:6px;font-size:.78rem;font-weight:600;background:#2f2340;color:#d3b5ff;border:1px solid #5b4380;white-space:nowrap}
+.mine{display:inline-block;padding:0 8px;border-radius:6px;font-size:.76rem;font-weight:600;background:#262a31;color:#b0b6c0;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:6px 0 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.9rem;color:var(--muted)}
+.legend span.item{display:flex;gap:8px;align-items:center}
+
+/* картки персон */
+.personas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column}
+.pcard.primary{border:1px solid #4a6db3;box-shadow:0 0 0 1px #4a6db3 inset}
+.pcard .badge{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.pcard.primary .badge{background:#7fa8ff;color:#0d1526}
+.pcard .badge.sec{background:#262a31;color:#b0b6c0}
+.pcard h3{margin:0 0 6px;font-size:1.2rem}
+.pcard .beh{color:var(--text);font-size:.95rem;margin:0 0 12px}
+.pcard h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+.pcard ul{margin:0;padding-left:18px;font-size:.9rem}
+.pcard li{margin-bottom:5px}
+.pcard p{font-size:.9rem;margin:0 0 6px}
+blockquote{margin:12px 0 0;padding:10px 14px;border-left:3px solid #4a6db3;background:#1b1f27;border-radius:0 8px 8px 0;font-size:.9rem;color:var(--text)}
+blockquote .who{display:block;margin-top:6px;color:var(--muted);font-size:.78rem}
+.pcard blockquote{margin-top:auto}
+.pcard .spacer{flex:1;min-height:12px}
+.ghost{margin-top:16px;background:transparent;border:1px dashed #4a505b;border-radius:12px;padding:16px 20px}
+.ghost h3{margin:0 0 6px}
+.ghost p{margin:0 0 8px;font-size:.93rem}
+
+/* ієрархія jobs */
+.main-job{background:#18223a;border:1px solid #34508a;border-radius:12px;padding:18px 22px;margin:16px 0 8px}
+.main-job .lbl{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9bbcff}
+.main-job p.stmt{font-size:1.08rem;color:var(--strong);margin:6px 0 8px;max-width:none}
+.main-job .meta{font-size:.85rem;color:var(--muted)}
+.tree{margin:0 0 0 18px;padding-left:22px;border-left:2px solid #2d3a55}
+.branch{position:relative;margin:18px 0 0}
+.branch::before{content:"";position:absolute;left:-24px;top:14px;width:18px;border-top:2px solid #2d3a55}
+.branch > h3{margin:0 0 2px;font-size:1rem;letter-spacing:.04em}
+.branch > .why{margin:0 0 8px;color:var(--muted);font-size:.88rem}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.personas > *,.cols > *,.jobs > *{min-width:0}
+.job{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.job .id{font-weight:700;color:var(--strong);margin-right:6px}
+.job .t{color:var(--strong);font-weight:600}
+.job .s{display:block;margin-top:6px;color:var(--text)}
+.job .m{display:block;margin-top:8px;font-size:.78rem;color:var(--muted)}
+.job.hypo{border-style:dashed;border-color:#5b4380}
+.job.conflict{border-left:3px solid #d9707f}
+
+/* таблиці */
+.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.86rem;line-height:1.5}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel);color:var(--strong);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--strong);min-width:180px}
+th.pc,td.pc{text-align:center;width:104px}
+th.pc.primary{color:#9bbcff}
+td.v3{background:#132b1c}
+td.v2{background:#2c2812}
+td.v3 b,td.v2 b{font-size:1.05rem;display:block}
+td.v3 b{color:#86d9a0}
+td.v2 b{color:#ecd36f}
+td.pc .src{text-align:center}
+td.vq{background:#16191e}
+tr.core td:first-child{box-shadow:inset 3px 0 0 #7fa8ff}
+
+/* висновок */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:1rem}
+.card p{margin:0 0 6px;font-size:.9rem;max-width:none}
+.card.core{border-color:#34508a}
+.callout{background:#1b1f27;border:1px solid var(--line);border-left:3px solid #ecd36f;border-radius:8px;padding:14px 18px;margin:16px 0}
+.callout p{margin:0 0 8px;max-width:none}
+.callout p:last-child{margin:0}
+.gaps{width:100%}
+.gaps td:first-child{min-width:240px}
+
+@media(max-width:960px){.personas,.cols{grid-template-columns:1fr}}
+@media(max-width:700px){main{padding:24px 16px 60px}h1{font-size:1.6rem}.tree{margin-left:6px;padding-left:16px}.branch::before{left:-18px;width:12px}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Персони і Jobs to be Done</h1>
+<p class="lead">Хто користуватиметься OneShare і яку роботу він «наймає» продукт робити. Зібрано з відгуків у сторах, станом на 2026-12-18. Повний текст із усіма цитатами — <a href="personas.md">personas.md</a> і <a href="jtbd.md">jtbd.md</a>; першоджерела — <a href="research/notes/people.md">research/notes/people.md</a>; аудит тверджень — <a href="research/notes/personas-review.md">personas-review.md</a>.</p>
+
+<div class="legend">
+  <span class="item"><span class="chip ok">факт</span> цитата людини з джерелом</span>
+  <span class="item"><span class="q">[?]</span> даних немає</span>
+  <span class="item"><span class="hyp">гіпотеза</span> job без джерела або підтверджений лише частково</span>
+  <span class="item"><span class="mine">[мій висновок]</span> міркування з фактів, не факт</span>
+</div>
+
+<p class="note">Застереження: персони зібрані з відгуків, а відгуки пишуть розлючені й захоплені. Тому персони надійні в тому, що людей дратує і радує, і ненадійні в тому, скільки таких людей — <span class="q">[?]</span>. Поділ за поведінкою, не за віком: вік не вказаний у жодному відгуку.</p>
+
+<!-- ─────────────────────────── ПЕРСОНИ ─────────────────────────── -->
+<h2 id="personas">Картки персон</h2>
+
+<div class="personas">
+
+  <article class="pcard primary">
+    <span class="badge">Primary</span>
+    <h3>Доводитель до дії</h3>
+    <p class="beh">Зберігає з конкретним наміром щось зробити і повертається в момент дії.</p>
+
+    <h4>Контекст</h4>
+    <p>Натрапляє на контент, коли нічого робити не збирається, а потребує пізніше. До застосунку шукала збережене назад у соцмережі. Памʼять збереженого не тримає — підтверджено поза рецептами; чи винна в цьому нерегулярність справи — <span class="q">[?]</span></p>
+
+    <h4>Jobs</h4>
+    <ul>
+      <li>Зберегти знахідку за секунди, не вилітаючи зі стрічки</li>
+      <li>Повернутися в момент справи й одразу застосувати <span class="chip ok">підтверджено</span> — у суміжному продукті (Readwise); «а не перечитувати оригінал» <span class="q">[?]</span></li>
+      <li>Отримати результат, готовий до дії, а не лише посилання</li>
+    </ul>
+
+    <h4>Болі</h4>
+    <ul>
+      <li>Повернення = ручний пошук відео в Instagram</li>
+      <li>Pinterest обривається логін-стіною</li>
+      <li>Потрібне лежить усередині поста-контейнера</li>
+      <li>Витяг неточний — іде звіряти з коментарями автора</li>
+    </ul>
+
+    <h4>Тригери довіри</h4>
+    <ul>
+      <li><strong>Заспокоює:</strong> видимий процес збереження; результат, який одразу можна застосувати</li>
+      <li><strong>Насторожує:</strong> тиша після дії — повторює збереження ~10 разів; неточність витягу</li>
+    </ul>
+
+    <h4>Два режими повернення</h4>
+    <ul>
+      <li><strong>Повертає справа</strong> — готування, іспит, «коли йду це використати». Є в MVP</li>
+      <li><strong>Повертає застосунок</strong> — щоденний огляд збереженого. <span class="chip ok">підтверджено</span> у Readwise; у MVP свідомо відкладено</li>
+    </ul>
+    <p class="note"><span class="mine">[мій висновок]</span> MVP обслуговує персону наполовину.</p>
+
+    <div class="spacer"></div>
+    <blockquote>«Користуюсь застосунком як місцем де зручно зберігати рецепти з соцмереж і потім <strong>дійсно до них повертатись, а не губити</strong>!»<span class="who">ihnatiuk, Dinnerish, App Store UA</span></blockquote>
+  </article>
+
+  <article class="pcard">
+    <span class="badge sec">Secondary</span>
+    <h3>Розгрібач завалу</h3>
+    <p class="beh">Приходить із готовим завалом і хоче його розібрати, а не почати зберігати акуратно.</p>
+
+    <h4>Контекст</h4>
+    <p>Сотні збережень і скриншотів у різних місцях. Застосунок потрібен як прибиральник, а не нове сховище. Основний спосіб збереження — скриншот, не «Поділитися».</p>
+
+    <h4>Jobs</h4>
+    <ul>
+      <li>Втягнути в застосунок уже накопичене без ручної роботи</li>
+      <li>Регулярно прибирати застаріле</li>
+      <li>Масово редагувати, а не поелементно</li>
+    </ul>
+
+    <h4>Болі</h4>
+    <ul>
+      <li>Холодний старт: старі скриншоти треба вантажити вручну</li>
+      <li>Застарівання: «I don't need flight times from six months ago»</li>
+      <li>Немає масових операцій — видалення в три дії</li>
+    </ul>
+
+    <h4>Тригери довіри</h4>
+    <ul>
+      <li><strong>Заспокоює:</strong> пачкове втягування старого; регулярне прибирання («Weekly Declutter»)</li>
+      <li><strong>Насторожує:</strong> бібліотека бачить лише майбутнє; видалення довше за збереження <span class="mine">[мій висновок]</span></li>
+    </ul>
+
+    <h4>Момент повернення</h4>
+    <p><span class="q">[?]</span> — у даних відсутній</p>
+
+    <div class="spacer"></div>
+    <blockquote>«it won't go back and capture screenshots into the app… say, <strong>capture everything in the last year or six months</strong>»<span class="who">Raleighgrl25, Sorti, App Store US</span></blockquote>
+  </article>
+
+  <article class="pcard">
+    <span class="badge sec">Secondary</span>
+    <h3>Контролер каталогу</h3>
+    <p class="beh">Не приймає «ми розкладемо за тебе»; хоче керувати структурою сам і сперечається з AI.</p>
+
+    <h4>Контекст</h4>
+    <p>Власна система в голові й вузькі теми, під які загальні категорії не підходять. Змінює застосунки, коли ті тиснуть лімітом чи ціною. Біль настільки сильний, що думав писати своє.</p>
+
+    <h4>Jobs</h4>
+    <ul>
+      <li>Розкласти за власною вузькою структурою</li>
+      <li>Мати вимикач автоматики</li>
+      <li>Правити масово, коли AI помилився</li>
+    </ul>
+
+    <h4>Болі</h4>
+    <ul>
+      <li>Стеля автокатегоризації: «broader categories» — так, «very specific topics» — ні</li>
+      <li>Наслідок — багато часу на ручну переробку</li>
+    </ul>
+
+    <h4>Тригери довіри</h4>
+    <ul>
+      <li><strong>Заспокоює:</strong> вимикач автосортування; масовий вибір; безкоштовність</li>
+      <li><strong>Насторожує:</strong> AI, який не дає себе виправити; майбутня платна стіна; ліміт тарифу — не платить, а йде</li>
+    </ul>
+
+    <h4>Момент повернення</h4>
+    <p><span class="q">[?]</span> — у даних відсутній</p>
+
+    <div class="spacer"></div>
+    <blockquote>«I really wish there were a way to <strong>turn off the automatic sorting</strong>»<span class="who">sheeprus, Sorti, App Store US</span></blockquote>
+  </article>
+
+</div>
+
+<h3>Чому primary — Доводитель до дії</h3>
+<div class="cols">
+  <div class="card"><h4>1. Єдина група з моментом повернення</h4><p>Головна метрика продукту — повернення до збереженого. У двох інших груп момент повернення <span class="q">[?]</span>; тут названо готування і ланцюг «зберегла → спланувала → купила».</p></div>
+  <div class="card"><h4>2. MVP обслуговує її без відкритих рішень</h4><p>Share-sheet, розбір, підсумок і пошук уже в скоупі. Розгрібачу потрібен невирішений імпорт, Контролеру — масові операції.</p></div>
+  <div class="card"><h4>3. Збіг із мовним рішенням</h4><p>Доказова база — українські відгуки Dinnerish. «Українська-first» уперше спирається на людей, а не лише на відсутність конкурентів.</p></div>
+</div>
+<p><strong>Чесне обмеження:</strong> цитатна база персони — з рецептного застосунку. Після доресерчу 2026-12-18: книжки й статті <span class="chip ok">підтверджено</span> — але в суміжному продукті (Readwise), тож primary лишається. Дизайн-референси <span class="q">[?]</span> · пости з соцмереж поза рецептами <span class="q">[?]</span> · мови <span class="q">[?]</span>. <a href="research/research.md">research.md, «Доресерч після персон»</a></p>
+
+<div class="ghost">
+  <h3>Персона, якої немає в даних: дизайнер із референсами</h3>
+  <p>У брифі — основна дослідницька група. У відгуках конкурентів у прямій ніші не згадується жодного разу. Замовниця назвала її й описала поведінку як у Доводителя — дизайнер, буктокер, людина, що вчить мову. <span class="chip dim">спостереження замовниці</span>, не зовнішнє свідчення.</p>
+  <p>Після перевірки 2026-12-18 у відгуках Milanote зʼявилися character designer, filmmaker, брендинг для клієнта — але в інструменті під дошки, не в сховищі соцмереж. Чи зберігають вони з соцмереж — <span class="q">[?]</span></p>
+</div>
+
+<!-- ─────────────────────────── JOBS ─────────────────────────── -->
+<h2 id="jobs">Ієрархія jobs</h2>
+<p class="lead">Формат: «Коли [ситуація], я хочу [мотивація], щоб [результат]». У формулюваннях немає назв функцій. Job без джерела не входить в основний список — він у гіпотезах.</p>
+
+<div class="main-job">
+  <span class="lbl">Main job · усі три персони, найповніше — Доводитель</span>
+  <p class="stmt">Коли я натрапляю в стрічці на щось, що стане в пригоді пізніше, а зараз я зайнята іншим, я хочу відкласти це однією дією і бути певною, що воно не загубиться, щоб у момент, коли воно справді знадобиться, дістати саме його швидше, ніж шукати все заново.</p>
+  <span class="meta">«Классно, що тепер <strong>не треба шукати відео з Інсти</strong>, щоб щось приготувати!» — APlatononova88, Dinnerish. Альтернатива нам — не інший застосунок, а пошук наново.</span>
+</div>
+
+<div class="tree">
+
+  <section class="branch">
+    <h3>RELATED — що має статися по дорозі</h3>
+    <div class="jobs">
+      <div class="job"><span class="id">R1</span><span class="t">Переконатися, що відкладення відбулося</span><span class="s">…одразу побачити, що спрацювало, щоб не робити те саме ще раз.</span><span class="m">Усі три · О-7: «раз 10 поделится рецептом»</span></div>
+      <div class="job"><span class="id">R2</span><span class="t">Дістати потрібне, не перебираючи все</span><span class="s">…знайти за тим, як я це запамʼятала — часто як воно виглядало, а не слова.</span><span class="m">Доводитель, Розгрібач · О-12</span></div>
+      <div class="job"><span class="id">R3</span><span class="t">Довіряти тому, що мені показали</span><span class="s">…швидко переконатися, що це збігається з першоджерелом.</span><span class="m">Доводитель, Контролер · О-22: звіряла з коментарями автора</span></div>
+      <div class="job"><span class="id">R4</span><span class="t">Забрати з собою накопичене</span><span class="s">…перенести те, що роками лежало по різних застосунках.</span><span class="m">Розгрібач · О-9, О-21</span></div>
+      <div class="job"><span class="id">R5</span><span class="t">Навести лад, коли вийшло не так</span><span class="s">…поправити чи прибрати гуртом, щоб лад не коштував більше за відкладання.</span><span class="m">Контролер, Розгрібач · О-8, О-10, О-11</span></div>
+    </div>
+  </section>
+
+  <section class="branch">
+    <h3>EMOTIONAL — що людина хоче відчувати</h3>
+    <div class="jobs">
+      <div class="job"><span class="id">E1</span><span class="t">Перестати боятися, що цінне зникне</span><span class="m">Доводитель · О-19: «а не губити»</span></div>
+      <div class="job"><span class="id">E2</span><span class="t">Відчути, що даю раду власній купі</span><span class="m">Розгрібач · О-1: «get a handle on»</span></div>
+      <div class="job"><span class="id">E3</span><span class="t">Не перевіряти за машиною кожну дрібницю</span><span class="m">Доводитель, Контролер · О-22, О-8 · «не втратити сенс автоматизації» — <span class="mine">[мій висновок]</span></span></div>
+      <div class="job"><span class="id">E4</span><span class="t">Не стати заручницею власної колекції</span><span class="m">Контролер · О-4, О-5 · слово «заручниця» — <span class="mine">[мій висновок]</span></span></div>
+    </div>
+  </section>
+
+  <section class="branch">
+    <h3>SOCIAL — лише два, і один суперечить рішенню</h3>
+    <div class="jobs">
+      <div class="job"><span class="id">S1</span><span class="t">Не підвести тих, кого покликала</span><span class="m">Доводитель · О-19: «на компанію» · мотивація — <span class="mine">[мій висновок]</span></span></div>
+      <div class="job conflict"><span class="id">S2</span><span class="t">Покласти спільне туди, де рідні побачать</span><span class="m">Розгрібач · О-14 · <span class="chip bad">конфлікт</span> соціальний шар свідомо виключено (CLAUDE.md, розділ 13)</span></div>
+    </div>
+  </section>
+
+  <section class="branch">
+    <h3>ГІПОТЕЗИ — jobs без достатнього джерела</h3>
+    <p class="why">В основний список не входять. На Г1 і Г2 тримаються обидва диференціатори.</p>
+    <div class="jobs">
+      <div class="job hypo"><span class="id">Г1</span><span class="t">Зібрати все під новий задум</span> <span class="hyp">гіпотеза</span><span class="s">Диференціатор №2 — проєкти з автопідбором.</span><span class="m">Проєктна поведінка підтверджена в Milanote (О-24); над збереженим із соцмереж — n=1 (О-25); важливість по персонах <span class="q">[?]</span> · у MVP — рішенням PM</span></div>
+      <div class="job hypo"><span class="id">Г2</span><span class="t">Отримати кілька речей з одного посту окремо</span> <span class="hyp">гіпотеза</span><span class="s">Диференціатор №1 — розбір мультипостів.</span><span class="m">Зовнішніх свідчень попиту <span class="q">[?]</span> · у MVP — рішенням замовниці на власній потребі</span></div>
+      <div class="job hypo"><span class="id">Г3</span><span class="t">Повернутися в інших ситуаціях, крім готування</span> <span class="hyp">гіпотеза</span><span class="s">Частково підтверджено: навчання, «коли йду використати».</span><span class="m">Лише в суміжному продукті (Readwise) · магазин, подорож, ремонт <span class="q">[?]</span></span></div>
+      <div class="job hypo"><span class="id">Г4</span><span class="t">Зберігати знімком екрана</span> <span class="hyp">гіпотеза</span><span class="s">Ситуація підтверджена (О-3), мотивація — ні.</span><span class="m">Мотивація «не витрачати увагу» <span class="q">[?]</span></span></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ─────────────────────────── МАТРИЦЯ ─────────────────────────── -->
+<h2 id="matrix">JTBD-матриця</h2>
+<p class="lead"><strong>3</strong> — персона сама це назвала · <strong>2</strong> — випливає з її слів, але не названо прямо · <span class="q">[?]</span> — у цитатах цієї персони підтвердження немає. Середніх значень немає. Синя смуга — job у ядрі MVP.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Job</th><th class="pc primary">Доводитель<br><span class="chip grp">primary</span></th><th class="pc">Розгрібач</th><th class="pc">Контролер</th><th>Функція</th><th>Конкуренти</th></tr></thead>
+<tbody>
+<tr><td><strong>MAIN.</strong> Відкласти за мить і дістати швидше, ніж шукати заново</td><td class="pc v3"><b>3</b><span class="src">О-19, О-18</span></td><td class="pc v3"><b>3</b><span class="src">О-1, О-12</span></td><td class="pc vq"><span class="q">[?]</span></td><td>Захоплення через «Поділитися» + авторозкладка + пошук<span class="src">розділи 5, 8, 10</span></td><td><span class="chip ok">так, усі</span> Kepp, Sorti, SavedIt, Dinnerish</td></tr>
+<tr class="core"><td><strong>R1.</strong> Переконатися, що відкладення відбулося</td><td class="pc v3"><b>3</b><span class="src">О-7</span></td><td class="pc vq"><span class="q">[?]</span></td><td class="pc vq"><span class="q">[?]</span></td><td>Видимий стан обробки<span class="src">розділ 10</span></td><td><span class="chip mid">частково</span> SavedIt робить; Dinnerish виправляє; решта <span class="q">[?]</span></td></tr>
+<tr><td><strong>R2.</strong> Дістати потрібне, не перебираючи все</td><td class="pc v3"><b>3</b><span class="src">О-18</span></td><td class="pc v3"><b>3</b><span class="src">О-12</span></td><td class="pc vq"><span class="q">[?]</span></td><td>Пошук за наміром + прев'ю для сканування<span class="src">розділ 10</span></td><td><span class="chip ok">так</span> Kepp «places to eat», Sorti семантичний пошук</td></tr>
+<tr class="core"><td><strong>R3.</strong> Довіряти тому, що показали</td><td class="pc v3"><b>3</b><span class="src">О-22</span></td><td class="pc vq"><span class="q">[?]</span></td><td class="pc vq"><span class="q">[?]</span></td><td>Шлях звірки з джерелом<span class="src">розділ 10</span></td><td><span class="chip mid">частково</span> SavedIt: overview + Open Original; походження по полях — ніхто</td></tr>
+<tr><td><strong>R4.</strong> Забрати з собою накопичене</td><td class="pc vq"><span class="q">[?]</span></td><td class="pc v3"><b>3</b><span class="src">О-9, О-21</span></td><td class="pc vq"><span class="q">[?]</span></td><td>Імпорт з файлу експорту<span class="src">розділ 6; у MVP не внесено</span></td><td><span class="chip ok">так</span> SavedIt: Instagram, TikTok, Chrome, Safari, Raindrop, Readwise; Siloe</td></tr>
+<tr><td><strong>R5.</strong> Навести лад, коли вийшло не так</td><td class="pc vq"><span class="q">[?]</span></td><td class="pc v3"><b>3</b><span class="src">О-10, О-11</span></td><td class="pc v3"><b>3</b><span class="src">О-8, О-11</span></td><td>Прибирання нарівні зі збереженням<span class="src">розділ 10</span></td><td><span class="chip bad">частково й погано</span> Sorti Weekly Declutter, але видалення — 3 дії проти 1</td></tr>
+<tr><td><strong>E1.</strong> Перестати боятися, що цінне зникне</td><td class="pc v3"><b>3</b><span class="src">О-19</span></td><td class="pc vq"><span class="q">[?]</span></td><td class="pc vq"><span class="q">[?]</span></td><td>Оригінал зберігається завжди + єдина бібліотека<span class="src">розділи 7, 10</span></td><td><span class="chip ok">так</span> базова властивість усіх</td></tr>
+<tr><td><strong>E2.</strong> Відчути, що даю раду власній купі</td><td class="pc vq"><span class="q">[?]</span></td><td class="pc v3"><b>3</b><span class="src">О-1</span></td><td class="pc vq"><span class="q">[?]</span></td><td>Авторозкладка без ручного тегування<span class="src">розділ 8</span></td><td><span class="chip ok">так</span> «вхідний квиток, а не перевага»</td></tr>
+<tr class="core"><td><strong>E3.</strong> Не перевіряти за машиною кожну дрібницю</td><td class="pc v3"><b>3</b><span class="src">О-22</span></td><td class="pc vq"><span class="q">[?]</span></td><td class="pc v3"><b>3</b><span class="src">О-8</span></td><td>Звірка з джерелом + нотатки окремим шаром<span class="src">розділ 10</span></td><td><span class="chip bad">ні</span> ніхто не показує, звідки взято кожне твердження</td></tr>
+<tr><td><strong>E4.</strong> Не стати заручницею власної колекції</td><td class="pc vq"><span class="q">[?]</span></td><td class="pc vq"><span class="q">[?]</span></td><td class="pc v3"><b>3</b><span class="src">О-5, О-4</span></td><td><strong>Функції немає</strong> — бізнес-модель не визначена<span class="src">розділ 12</span></td><td><span class="chip bad">ні, навпаки</span> Kepp, SavedIt, mymind мають платні ліміти</td></tr>
+<tr><td><strong>S1.</strong> Не підвести тих, кого покликала</td><td class="pc v2"><b>2</b><span class="src">О-19 · мотивація домислена</span></td><td class="pc vq"><span class="q">[?]</span></td><td class="pc vq"><span class="q">[?]</span></td><td>Окремої функції немає — обслуговується MAIN</td><td><span class="q">[?]</span></td></tr>
+<tr><td><strong>S2.</strong> Покласти спільне туди, де рідні побачать</td><td class="pc vq"><span class="q">[?]</span></td><td class="pc v3"><b>3</b><span class="src">О-14</span></td><td class="pc vq"><span class="q">[?]</span></td><td><strong>Свідомо виключено</strong><span class="src">розділ 13</span></td><td><span class="chip ok">так</span> Sorti shared folders, The Saved board'и, SavedIt public/shared</td></tr>
+</tbody>
+</table></div>
+
+<h3>Гіпотези — окремо</h3>
+<div class="tw"><table>
+<thead><tr><th>Job-гіпотеза</th><th>Важливість</th><th>Функція</th><th>Конкуренти</th></tr></thead>
+<tbody>
+<tr><td><strong>Г1.</strong> Зібрати все під новий задум <span class="hyp">гіпотеза</span></td><td><span class="q">[?]</span> для всіх трьох<span class="src">поведінка підтверджена поза персонами — Milanote, О-24; зі збереженим із соцмереж — n=1, О-25</span></td><td><strong>Проєкти з автопідбором</strong> — диференціатор №2<span class="src">розділ 9</span></td><td><span class="chip bad">ні</span> найближче — board'и The Saved, без автопідбору</td></tr>
+<tr><td><strong>Г2.</strong> Отримати кілька речей з одного посту окремо <span class="hyp">гіпотеза</span></td><td><span class="q">[?]</span> для всіх трьох</td><td><strong>Розбір мультипостів</strong> — диференціатор №1<span class="src">розділ 7</span></td><td><span class="chip bad">ні</span> перевірено руками: SavedIt не розбиває й не лишає посилання робочими</td></tr>
+<tr><td><strong>Г3.</strong> Повернутися в інших ситуаціях, крім готування <span class="hyp">гіпотеза</span></td><td><span class="chip ok">3</span> Доводитель — <em>із суміжного продукту</em>, Д-1, Д-2 · Розгрібач, Контролер <span class="q">[?]</span></td><td>Пошук за наміром<span class="src">розділ 10</span></td><td><span class="chip ok">так</span> Readwise: пошук і щоденний огляд · у прямій ніші <span class="q">[?]</span></td></tr>
+<tr><td><strong>Г4.</strong> Зберігати знімком екрана <span class="hyp">гіпотеза</span></td><td>ситуація підтверджена (О-3), мотивація <span class="q">[?]</span></td><td>Читання зображень — <strong>відкладено на потім</strong><span class="src">розділ 10</span></td><td><span class="chip ok">так</span> Sorti vision+OCR, лідер за тягою</td></tr>
+</tbody>
+</table></div>
+
+<!-- ─────────────────────────── ВИСНОВОК ─────────────────────────── -->
+<h2 id="mvp">Ядро MVP</h2>
+<p class="lead">Критерій: важливість <strong>3</strong> для primary-персони <strong>і</strong> конкуренти цього не роблять або роблять наполовину.</p>
+
+<div class="cols">
+  <div class="card core"><h4>R1 · переконатися, що відкладення відбулося</h4><p>Доводитель: 3. Конкуренти: частково. Збій задокументовано саме в кластері primary — дію повторили десять разів.</p></div>
+  <div class="card core"><h4>R3 · довіряти тому, що показали</h4><p>Доводитель: 3. Конкуренти: наполовину. Ніхто не показує, звідки взялося конкретне твердження.</p></div>
+  <div class="card core"><h4>E3 · не перевіряти за машиною</h4><p>Доводитель: 3, Контролер: 3. Конкуренти: ніхто. Єдиний job із трійкою у двох персон і нулем у конкурентів.</p></div>
+</div>
+
+<div class="callout">
+  <p><strong>Усі три — про одне: чи можна вірити тому, що машина зробила.</strong> Диференціатори в ядро за фактами не входять — Г1 і Г2 не мають оцінки важливості. У MVP вони лишаються <span class="chip dim">рішенням PM і замовниці</span>, не доказами, тож для обох потрібна аналітика в першому релізі.</p>
+  <p><span class="mine">[мій висновок]</span> Ядро, яке випливає з фактів, — не «розкладаємо пост на картки», а «ти бачиш, що сталося, і можеш це перевірити».</p>
+  <p><strong>Оновлення 2026-12-18.</strong> Г3 отримав трійку в primary, але в ядро не входить: Readwise це вже робить. Найсильніші свідчення повернення там тримаються на щоденному огляді — механізмі, який у MVP свідомо відкладено. <span class="mine">[мій висновок]</span> Це питання для PM, а не правка скоупу.</p>
+</div>
+
+<h3>Функції без доведеного job</h3>
+<div class="tw"><table>
+<thead><tr><th>Функція</th><th>Стан</th><th>Що вирішено</th></tr></thead>
+<tbody>
+<tr><td>Розбір мультипостів</td><td>Обслуговує лише Г2 <span class="hyp">гіпотеза</span></td><td>Лишається: розбиваємо автоматично, з вимикачем, окремими картками — <span class="chip dim">рішення замовниці</span></td></tr>
+<tr><td>Проєкти з автопідбором</td><td>Обслуговує лише Г1 <span class="hyp">гіпотеза</span></td><td>Лишається в MVP повністю — <span class="chip dim">рішення PM</span>; автопідбір має працювати постійно, не лише при створенні</td></tr>
+<tr><td>Онбординг із категоріями</td><td>Жоден job не вимагає</td><td>Лишається, але <strong>необовʼязковим</strong> кроком</td></tr>
+<tr><td>Веб-версія</td><td>Жоден job не вимагає; одне побажання (О-16)</td><td>Лишається в MVP повністю — <span class="chip dim">рішення PM</span></td></tr>
+<tr><td>— (немає функції)</td><td>E4: Контролер 3, конкуренти роблять навпаки</td><td>Незакрите рішення: бізнес-модель не визначена <span class="q">[?]</span></td></tr>
+</tbody>
+</table></div>
+
+<!-- ─────────────────────────── НЕВІДОМЕ ─────────────────────────── -->
+<h2 id="gaps">Що лишається невідомим</h2>
+<div class="tw"><table class="gaps">
+<thead><tr><th>Блок</th><th>Стан</th></tr></thead>
+<tbody>
+<tr><td>Вік, стать, країна</td><td><span class="q">[?]</span> у жодному відгуку не вказані</td></tr>
+<tr><td>Професія</td><td><span class="chip mid">частково</span> researcher, студент юридичного (Readwise); дизайнери, буктокери, ті, хто вчить мову, — <span class="q">[?]</span></td></tr>
+<tr><td>Скільки збережень накопичують</td><td><span class="q">[?]</span></td></tr>
+<tr><td>Частка збереженого, яку відкривають повторно</td><td><span class="q">[?]</span></td></tr>
+<tr><td>Момент повернення у персон 2 і 3</td><td><span class="q">[?]</span></td></tr>
+<tr><td>Чи платять і за що</td><td><span class="q">[?]</span> прямої згадки про оплату немає в жодному відгуку</td></tr>
+<tr><td>Страхи, крім платної стіни</td><td><span class="q">[?]</span></td></tr>
+<tr><td>Скільки людей у кожній групі</td><td><span class="q">[?]</span></td></tr>
+</tbody>
+</table></div>
+
+</main>
+<script src="_nav/tree.js"></script>
+<script src="_nav/nav.js" data-root="./" data-page="personas.html"></script>
+<script>
+// Підсвічує активний розділ серед вкладених пунктів навігатора.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('#site-nav a[href*="#"]'));
+  var targets = links.map(function (a) {
+    var hash = a.getAttribute('href').split('#')[1];
+    var el = hash && document.getElementById(hash);
+    return el ? { link: a, el: el } : null;
+  }).filter(Boolean);
+  if (!targets.length) return;
+  function sync() {
+    var top = window.scrollY + 90, current = null;
+    targets.forEach(function (t) { if (t.el.offsetTop <= top) current = t; });
+    links.forEach(function (a) { a.classList.remove('section-active'); });
+    if (current) current.link.classList.add('section-active');
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
