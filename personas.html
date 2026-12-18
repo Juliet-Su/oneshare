@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Персони і JTBD: OneShare</title>
 <style>
-:root{--bg:#111317;--panel:#1a1d23;--card:#16191e;--line:#2a2e36;--text:#e3e6eb;--muted:#9aa1ad;--strong:#ffffff;--accent:#7fa8ff}
-/* Навігатор на цій сторінці — у темних кольорах. Селектор сильніший за :root у nav.css. */
-html:root{--nav-bg:#14161a;--nav-border:#262a31;--nav-text:#e3e6eb;--nav-text-soft:#a7adb8;--nav-muted:#7d8490;--nav-hover:#1e2128;--nav-rule:#2c3038}
+:root{--bg:#fbfbfa;--panel:#f1f2f4;--card:#ffffff;--line:#e1e3e8;--text:#1f232b;--muted:#5b6270;--strong:#0f1217;--accent:#1d5fc4}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -25,48 +23,48 @@ strong{color:var(--strong)}
 code{background:var(--panel);padding:1px 6px;border-radius:4px;font-size:.9em}
 .src{display:block;margin-top:4px;color:var(--muted);font-size:.78rem;line-height:1.4}
 
-/* позначки */
+/* позначки — ті самі кольори, що в research.html */
 .chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.76rem;font-weight:600;margin-right:4px;white-space:nowrap;vertical-align:1px}
-.chip.ok{background:#15351f;color:#86d9a0}
-.chip.mid{background:#3a3214;color:#ecd36f}
-.chip.bad{background:#3d1a21;color:#f39aa6}
-.chip.dim{background:#262a31;color:#b0b6c0}
-.chip.grp{background:#1b2944;color:#9bbcff;border:1px solid #2d4370}
-.q{display:inline-block;padding:0 7px;border-radius:6px;font-size:.8rem;font-weight:700;background:#3a3214;color:#ecd36f;border:1px dashed #8a7a2c;white-space:nowrap}
-.hyp{display:inline-block;padding:0 8px;border-radius:6px;font-size:.78rem;font-weight:600;background:#2f2340;color:#d3b5ff;border:1px solid #5b4380;white-space:nowrap}
-.mine{display:inline-block;padding:0 8px;border-radius:6px;font-size:.76rem;font-weight:600;background:#262a31;color:#b0b6c0;white-space:nowrap}
+.chip.ok{background:#dcf0e3;color:#17602f}
+.chip.mid{background:#f6edc4;color:#6a5a0e}
+.chip.bad{background:#f8d7db;color:#8a2030}
+.chip.dim{background:#eceef1;color:#535a66}
+.chip.grp{background:#e6eefc;color:#2655a3;border:1px solid #c8d7f2}
+.q{display:inline-block;padding:0 7px;border-radius:6px;font-size:.8rem;font-weight:700;background:#fbf3cf;color:#6a5a0e;border:1px dashed #c9b04a;white-space:nowrap}
+.hyp{display:inline-block;padding:0 8px;border-radius:6px;font-size:.78rem;font-weight:600;background:#efe7fb;color:#5b3a8f;border:1px solid #d6c6f0;white-space:nowrap}
+.mine{display:inline-block;padding:0 8px;border-radius:6px;font-size:.76rem;font-weight:600;background:#eceef1;color:#535a66;white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:6px 0 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.9rem;color:var(--muted)}
 .legend span.item{display:flex;gap:8px;align-items:center}
 
 /* картки персон */
 .personas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column}
-.pcard.primary{border:1px solid #4a6db3;box-shadow:0 0 0 1px #4a6db3 inset}
+.pcard.primary{border:1px solid #8fb0e6;box-shadow:0 0 0 1px #8fb0e6 inset}
 .pcard .badge{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;border-radius:999px;margin-bottom:10px}
-.pcard.primary .badge{background:#7fa8ff;color:#0d1526}
-.pcard .badge.sec{background:#262a31;color:#b0b6c0}
+.pcard.primary .badge{background:#1d5fc4;color:#fff}
+.pcard .badge.sec{background:#eceef1;color:#535a66}
 .pcard h3{margin:0 0 6px;font-size:1.2rem}
 .pcard .beh{color:var(--text);font-size:.95rem;margin:0 0 12px}
 .pcard h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
 .pcard ul{margin:0;padding-left:18px;font-size:.9rem}
 .pcard li{margin-bottom:5px}
-.pcard p{font-size:.9rem;margin:0 0 6px}
-blockquote{margin:12px 0 0;padding:10px 14px;border-left:3px solid #4a6db3;background:#1b1f27;border-radius:0 8px 8px 0;font-size:.9rem;color:var(--text)}
+.pcard p{font-size:.9rem;margin:0 0 6px;color:#3a404b}
+blockquote{margin:12px 0 0;padding:10px 14px;border-left:3px solid #8fb0e6;background:#f5f7fb;border-radius:0 8px 8px 0;font-size:.9rem;color:var(--text)}
 blockquote .who{display:block;margin-top:6px;color:var(--muted);font-size:.78rem}
 .pcard blockquote{margin-top:auto}
 .pcard .spacer{flex:1;min-height:12px}
-.ghost{margin-top:16px;background:transparent;border:1px dashed #4a505b;border-radius:12px;padding:16px 20px}
+.ghost{margin-top:16px;background:transparent;border:1px dashed #b9bec8;border-radius:12px;padding:16px 20px}
 .ghost h3{margin:0 0 6px}
 .ghost p{margin:0 0 8px;font-size:.93rem}
 
 /* ієрархія jobs */
-.main-job{background:#18223a;border:1px solid #34508a;border-radius:12px;padding:18px 22px;margin:16px 0 8px}
-.main-job .lbl{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9bbcff}
+.main-job{background:#eef3fc;border:1px solid #c8d7f2;border-radius:12px;padding:18px 22px;margin:16px 0 8px}
+.main-job .lbl{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2655a3}
 .main-job p.stmt{font-size:1.08rem;color:var(--strong);margin:6px 0 8px;max-width:none}
 .main-job .meta{font-size:.85rem;color:var(--muted)}
-.tree{margin:0 0 0 18px;padding-left:22px;border-left:2px solid #2d3a55}
+.tree{margin:0 0 0 18px;padding-left:22px;border-left:2px solid #c8d7f2}
 .branch{position:relative;margin:18px 0 0}
-.branch::before{content:"";position:absolute;left:-24px;top:14px;width:18px;border-top:2px solid #2d3a55}
+.branch::before{content:"";position:absolute;left:-24px;top:14px;width:18px;border-top:2px solid #c8d7f2}
 .branch > h3{margin:0 0 2px;font-size:1rem;letter-spacing:.04em}
 .branch > .why{margin:0 0 8px;color:var(--muted);font-size:.88rem}
 .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
@@ -74,36 +72,36 @@ blockquote .who{display:block;margin-top:6px;color:var(--muted);font-size:.78rem
 .job{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem}
 .job .id{font-weight:700;color:var(--strong);margin-right:6px}
 .job .t{color:var(--strong);font-weight:600}
-.job .s{display:block;margin-top:6px;color:var(--text)}
+.job .s{display:block;margin-top:6px;color:#3a404b}
 .job .m{display:block;margin-top:8px;font-size:.78rem;color:var(--muted)}
-.job.hypo{border-style:dashed;border-color:#5b4380}
+.job.hypo{border-style:dashed;border-color:#c9b6ea}
 .job.conflict{border-left:3px solid #d9707f}
 
 /* таблиці */
-.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:8px;background:#fff}
 table{border-collapse:collapse;width:100%;min-width:860px;font-size:.86rem;line-height:1.5}
 th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 th{background:var(--panel);color:var(--strong);font-weight:600;position:sticky;top:0}
 tr:last-child td{border-bottom:0}
 td:first-child{color:var(--strong);min-width:180px}
 th.pc,td.pc{text-align:center;width:104px}
-th.pc.primary{color:#9bbcff}
-td.v3{background:#132b1c}
-td.v2{background:#2c2812}
+th.pc.primary{color:#2655a3}
+td.v3{background:#dcefd9}
+td.v2{background:#f6efc8}
 td.v3 b,td.v2 b{font-size:1.05rem;display:block}
-td.v3 b{color:#86d9a0}
-td.v2 b{color:#ecd36f}
+td.v3 b{color:#245f2c}
+td.v2 b{color:#6a5a0e}
 td.pc .src{text-align:center}
-td.vq{background:#16191e}
-tr.core td:first-child{box-shadow:inset 3px 0 0 #7fa8ff}
+td.vq{background:#fafafb}
+tr.core td:first-child{box-shadow:inset 3px 0 0 #1d5fc4}
 
 /* висновок */
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .card h4{margin:0 0 6px;font-size:1rem}
-.card p{margin:0 0 6px;font-size:.9rem;max-width:none}
-.card.core{border-color:#34508a}
-.callout{background:#1b1f27;border:1px solid var(--line);border-left:3px solid #ecd36f;border-radius:8px;padding:14px 18px;margin:16px 0}
+.card p{margin:0 0 6px;font-size:.9rem;max-width:none;color:#3a404b}
+.card.core{border-color:#8fb0e6}
+.callout{background:#fffdf3;border:1px solid var(--line);border-left:3px solid #d8b93c;border-radius:8px;padding:14px 18px;margin:16px 0}
 .callout p{margin:0 0 8px;max-width:none}
 .callout p:last-child{margin:0}
 .gaps{width:100%}
