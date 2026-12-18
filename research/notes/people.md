@@ -293,6 +293,65 @@ Dinnerish, App Store UA: 27 оцінок, 4.6.
 
 **[мій висновок]** Факт 27 оцінок і живих відгуків обома мовами — це вже не «слід», а перше реальне свідчення, що українська аудиторія в суміжній ніші існує, користується і пише. Для висновку 5 ресерчу («українська-first без даних про попит») це часткове підтвердження попиту — але на **рецептах**, не на універсальному сховищі. **[?]**
 
+## З. Розширення вибірки: Milanote, The Saved, Sorti на Google Play (2026-12-18)
+
+Зібрано під час перевірки питань 2 і 3 з `research/notes/personas-review.md`. Повний розбір, межі вибірки й те, чого прочитати не вдалося, — у `research/notes/09-reviews-q2-q3.md`.
+
+### О-24. Проєктне збирання названо людьми своїми словами
+
+> «I wanted to use it to make a mood board for **my new room**» · «u can add pictures u find from the internet»
+> — Kitty cat 4000, Milanote, App Store, 09.07.2021
+
+> «From menus when I'm working as a personal chef to mood boards for **landscaping projects**» · «I also use it often for **construction project management**»
+> — DiMenichi's Doing Things, Milanote, App Store, 30.07.2025
+
+> «weather its gathering ideas for a **painting project**» · «how I can **decorate my walls** by gathering references and creating a simple mood board»
+> — Amadeus Dale (NO), Milanote, Trustpilot, 12.06.2026, 5★
+
+Також: подорож (ƪ໒꒰ྀི´꒳` ꒱ྀི১ʃ, 13.06.2025), «**long-term webnovel project**» (RottenBlackberry, 04.01.2025), шкільні кіно-проєкти (realone29, 14.03.2024), брендинг для клієнта (Sumal Jamil, Product Hunt).
+
+Вибірка: Milanote — 4.7 / **4.3K оцінок** в App Store, 3.5 / 9 на Trustpilot, 4.8 / 14 на Product Hunt.
+
+**Чому це важливо:** проєктна поведінка перестала триматися лише на словах замовниці. Названо **обидві форми** — і задачу з кінцем (кімната, подорож), і ціль без кінця (webnovel). **Застереження:** Milanote — інструмент під дошки, тож його користувачі себе відібрали.
+
+### О-25. Єдиний місток між проєктами і збереженим із соцмереж
+
+> «use saves for **projects** & research & plans :) love it!»
+> — Tillybean6715, The Saved, App Store, 6 жовтня
+
+**[?]** Який саме проєкт — не названо. The Saved має 5.0 і **2 оцінки** всього, тож це n=1.
+
+### О-26. Дизайнери й креативні фахівці зʼявилися у відгуках уперше
+
+> «I am a **character designer**» — Jdjdejdjjed · «I'm a **filmmaker** and student» — durgfdc · «I'm an **artist** who relies on organization to achieve my artistic goals» — zia 🤍 (усі Milanote, App Store)
+
+Доти в усій базі було нуль згадок (О-2). Це **не** «дизайнери зберігають із соцмереж», але рід занять у даних тепер є.
+
+### О-27. Запит на ручне правлення автосортування — другий голос
+
+> «whenever i save something the **auto sort is not perfect**, so please add the option to do the sorting **manually while saving**» · «some lagging, the user experience need improvements»
+> — Sorti, Google Play
+
+**Чому це важливо:** доти цей запит був n=1 (sheeprus, О-8) і на ньому стояв ризик Р5. Тепер голосів два, з різних магазинів.
+
+### О-28. Збережене зникає — і це видно у відгуках конкурента
+
+> людина створила категорії, додала посилання з Instagram — «**everything disappeared**»; інша: посилання видно в recently added, але «from the home page **nothing is there and I have to readd everything**»
+> — Sorti, Google Play; розробник відповів, що виправив
+
+Це клас **(в)** зі списку станів помилок (`CLAUDE.md`, розділ 15), задокументований у конкурента.
+
+### О-29. Відмова за три хвилини
+
+> «deleted this app after like **3 minutes** of having it»
+> — щонайменше двоє, Sorti, Google Play
+
+### О-30. Попиту на розбір мультипостів у відгуках немає — але й бази немає
+
+Нуль згадок про пост із кількох речей, посилання всередині збереженого, карусель чи «довелося відкривати оригінал» — у жодному прочитаному відгуку.
+
+**Це не доказ відсутності потреби.** У застосунках, де така скарга мала б зʼявитися, відгуків практично немає: SavedIt — **1 оцінка**, The Saved — **2**, Kepp і TapFold — «hasn't received enough ratings or reviews». Непрямі згадки проблеми існують, але всі **вендорські** (сторінка SavedIt про втрачені рецепти, стаття chefextract, OCR карусели в Dewey) — за нашими правилами це гіпотеза, не підтвердження.
+
 # Частина 3. Чого ми про людей НЕ знаємо
 
 ### Закрито цим оновленням
@@ -306,7 +365,7 @@ Dinnerish, App Store UA: 27 оцінок, 4.6.
 
 **Хто вони**
 - Вік, стать, країна — **[?]**
-- Професія; чи це дизайнери з брифу — **[?]**
+- Професія; чи це дизайнери з брифу — **частково** (2026-12-18): рід занять названо у відгуках Milanote — character designer, filmmaker, artist, брендинг для клієнта (О-26). Але **чи зберігають вони з соцмереж** — досі **[?]**
 - Скільки збережень накопичують за місяць і за рік — **[?]**
 - Скільки застосунків використовують одночасно — **[?]**
 
